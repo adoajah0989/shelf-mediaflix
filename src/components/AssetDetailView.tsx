@@ -83,12 +83,12 @@ export function AssetDetailView({
 
   if (!asset) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
+      <div className="border-y border-slate-200 py-12 text-center">
         <p className="text-sm text-slate-600">Aset tidak ditemukan atau telah dihapus.</p>
         <button
           type="button"
           onClick={onBack}
-          className="mt-4 rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white"
+          className="mt-4 rounded-md bg-slate-900 px-4 py-2 text-xs font-medium text-white"
         >
           Kembali ke Daftar Aset
         </button>
@@ -265,7 +265,7 @@ export function AssetDetailView({
           </button>
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-xl font-bold text-slate-900">{asset.name}</h1>
+              <h1 className="text-lg font-semibold text-slate-900">{asset.name}</h1>
               <StatusBadge status={asset.status} />
             </div>
             <div className="mt-0.5 text-xs text-slate-500">
@@ -292,7 +292,7 @@ export function AssetDetailView({
                   setCustodyMemberId(currentMember.id);
                   setCustodyOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#D95814]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
               >
                 <UserCheck className="h-4 w-4" />
                 <span>{canManageCustody ? 'Serahkan Custody' : 'Ambil Custody'}</span>
@@ -306,7 +306,7 @@ export function AssetDetailView({
                 type="button"
                 disabled={busy}
                 onClick={handleReleaseCustody}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-medium text-white hover:bg-slate-800"
               >
                 <UserMinus className="h-4 w-4" />
                 <span>Lepaskan Custody</span>
@@ -317,7 +317,7 @@ export function AssetDetailView({
             <button
               type="button"
               onClick={() => setStockOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#D95814]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
             >
               <ArrowRightLeft className="h-4 w-4" />
               <span>Catat Stok</span>
@@ -409,82 +409,80 @@ export function AssetDetailView({
 
       {/* Tab Content */}
       {tab === 'overview' && (
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-8 space-y-6">
-            <div className="rounded-xl border border-slate-200 bg-white p-6">
-              <div className="grid gap-6 sm:grid-cols-12">
-                <div className="sm:col-span-5">
-                  {asset.photoUrl ? (
-                    <img
-                      src={asset.photoUrl}
-                      alt={asset.name}
-                      referrerPolicy="no-referrer"
-                      className="w-full aspect-[4/3] rounded-lg border border-slate-200 object-cover bg-slate-100"
-                    />
-                  ) : (
-                    <div className="flex w-full aspect-[4/3] flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-400">
-                      <Package className="h-8 w-8" />
-                      <span className="mt-2 text-xs">Tidak ada foto</span>
-                    </div>
-                  )}
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-8 space-y-8">
+            <div className="grid gap-6 sm:grid-cols-12">
+              <div className="sm:col-span-5">
+                {asset.photoUrl ? (
+                  <img
+                    src={asset.photoUrl}
+                    alt={asset.name}
+                    referrerPolicy="no-referrer"
+                    className="w-full aspect-[4/3] rounded-lg border border-slate-200 object-cover bg-slate-100"
+                  />
+                ) : (
+                  <div className="flex w-full aspect-[4/3] flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-400">
+                    <Package className="h-8 w-8" />
+                    <span className="mt-2 text-xs">Tidak ada foto</span>
+                  </div>
+                )}
+              </div>
+              <div className="sm:col-span-7 space-y-4">
+                <div>
+                  <div className="text-xs font-medium text-slate-400">Deskripsi</div>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-700">
+                    {asset.description || 'Belum ada deskripsi untuk aset ini.'}
+                  </p>
                 </div>
-                <div className="sm:col-span-7 space-y-4">
+
+                <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-200/80 text-sm">
                   <div>
-                    <div className="text-xs font-medium text-slate-400">Deskripsi</div>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-700">
-                      {asset.description || 'Belum ada deskripsi untuk aset ini.'}
-                    </p>
+                    <div className="text-xs text-slate-400">Kategori</div>
+                    <div className="mt-0.5 font-medium text-slate-900">{category?.name ?? '-'}</div>
                   </div>
-
-                  <div className="grid grid-cols-2 gap-4 pt-2 border-t border-slate-100 text-sm">
-                    <div>
-                      <div className="text-xs text-slate-400">Kategori</div>
-                      <div className="mt-0.5 font-medium text-slate-900">{category?.name ?? '-'}</div>
-                    </div>
-                    <div>
-                      <div className="text-xs text-slate-400">Lokasi</div>
-                      <div className="mt-0.5 font-medium text-slate-900">{location?.name ?? '-'}</div>
-                    </div>
-                    <div>
-                      <div className="text-xs text-slate-400">Model Aset</div>
-                      <div className="mt-0.5 font-medium text-slate-900">{model?.name ?? '-'}</div>
-                    </div>
-                    <div>
-                      <div className="text-xs text-slate-400">Pemegang Custody</div>
-                      <div className="mt-0.5 font-medium text-slate-900">
-                        {custodyHolder ? custodyHolder.displayName : 'Tersedia di lokasi'}
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-xs text-slate-400">Harga Beli</div>
-                      <div className="mt-0.5 font-medium text-slate-900 tabular-nums">
-                        {formatCurrency(asset.purchasePrice, workspace.defaultCurrency)}
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-xs text-slate-400">Tanggal Pembelian</div>
-                      <div className="mt-0.5 font-medium text-slate-900 tabular-nums">
-                        {asset.purchaseDate ? formatDateId(asset.purchaseDate) : '-'}
-                      </div>
+                  <div>
+                    <div className="text-xs text-slate-400">Lokasi</div>
+                    <div className="mt-0.5 font-medium text-slate-900">{location?.name ?? '-'}</div>
+                  </div>
+                  <div>
+                    <div className="text-xs text-slate-400">Model Aset</div>
+                    <div className="mt-0.5 font-medium text-slate-900">{model?.name ?? '-'}</div>
+                  </div>
+                  <div>
+                    <div className="text-xs text-slate-400">Pemegang Custody</div>
+                    <div className="mt-0.5 font-medium text-slate-900">
+                      {custodyHolder ? custodyHolder.displayName : 'Tersedia di lokasi'}
                     </div>
                   </div>
-
-                  {assetTags.length > 0 && (
-                    <div className="pt-2 border-t border-slate-100">
-                      <div className="text-xs text-slate-400">Tags</div>
-                      <div className="mt-1 text-xs text-slate-700">
-                        {assetTags.map((t) => t.name).join(' · ')}
-                      </div>
+                  <div>
+                    <div className="text-xs text-slate-400">Harga Beli</div>
+                    <div className="mt-0.5 font-medium text-slate-900 tabular-nums">
+                      {formatCurrency(asset.purchasePrice, workspace.defaultCurrency)}
                     </div>
-                  )}
+                  </div>
+                  <div>
+                    <div className="text-xs text-slate-400">Tanggal Pembelian</div>
+                    <div className="mt-0.5 font-medium text-slate-900 tabular-nums">
+                      {asset.purchaseDate ? formatDateId(asset.purchaseDate) : '-'}
+                    </div>
+                  </div>
                 </div>
+
+                {assetTags.length > 0 && (
+                  <div className="pt-3 border-t border-slate-100">
+                    <div className="text-xs text-slate-400">Tags</div>
+                    <div className="mt-1 text-xs text-slate-700">
+                      {assetTags.map((t) => t.name).join(' · ')}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
             {/* Custom Fields */}
             {Object.keys(asset.customFields).length > 0 && (
-              <div className="rounded-xl border border-slate-200 bg-white p-6">
-                <h2 className="text-sm font-semibold text-slate-900">Kolom Tambahan</h2>
+              <div className="border-t border-slate-200 pt-6">
+                <h2 className="text-sm font-medium text-slate-900">Kolom Tambahan</h2>
                 <div className="mt-4 grid gap-4 sm:grid-cols-3">
                   {Object.entries(asset.customFields).map(([k, v]) => (
                     <div key={k}>
@@ -499,33 +497,34 @@ export function AssetDetailView({
             )}
           </div>
 
-          {/* Right QR & Stock Card */}
-          <div className="lg:col-span-4 space-y-6">
-            <div className="rounded-xl border border-slate-200 bg-white p-6 flex flex-col items-center text-center">
+          {/* Right QR & Stock column */}
+          <div className="lg:col-span-4 lg:border-l lg:border-slate-200 lg:pl-8 space-y-6">
+            <div className="flex flex-col items-center text-center">
               <QrCodeGraphic value={`shelf://tag/${asset.assetTag}`} size={148} />
-              <div className="mt-3 font-mono text-sm font-bold text-slate-900">{asset.assetTag}</div>
+              <div className="mt-3 font-mono text-sm font-medium text-slate-900">{asset.assetTag}</div>
               <p className="mt-1 text-xs text-slate-500">
                 Pindai QR ini dari menu QR Scanner untuk membuka detail aset secara instan.
               </p>
               <button
                 type="button"
                 onClick={() => setQrOpen(true)}
-                className="mt-4 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="mt-4 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
                 Pratinjau & Cetak Label
               </button>
             </div>
 
             {asset.trackingType === 'quantity' && (
-              <div className="rounded-xl border border-slate-200 bg-white p-6">
-                <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+              <div className="border-t border-slate-200 pt-5">
+                <div className="flex items-center gap-2 text-sm font-medium text-slate-900">
                   <Boxes className="h-4 w-4 text-[#EF6820]" />
                   <span>Ringkasan Stok</span>
                 </div>
-                <div className="mt-4 flex items-baseline justify-between">
+                <div className="mt-3 flex items-baseline justify-between">
                   <span className="text-xs text-slate-500">Tersedia</span>
-                  <span className="text-2xl font-bold text-slate-900 tabular-nums">
-                    {asset.quantityAvailable} <span className="text-sm font-normal text-slate-400">/ {asset.quantityTotal}</span>
+                  <span className="text-2xl font-medium tracking-tight text-slate-900 tabular-nums">
+                    {asset.quantityAvailable}{' '}
+                    <span className="text-sm font-normal text-slate-400">/ {asset.quantityTotal}</span>
                   </span>
                 </div>
               </div>
@@ -535,12 +534,14 @@ export function AssetDetailView({
       )}
 
       {tab === 'activity' && (
-        <div className="rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
+        <div className="border-y border-slate-200 divide-y divide-slate-100">
           {assetActivities.length === 0 ? (
-            <div className="p-8 text-center text-sm text-slate-500">Belum ada aktivitas tercatat untuk aset ini.</div>
+            <div className="py-10 text-center text-xs text-slate-500">
+              Belum ada aktivitas tercatat untuk aset ini.
+            </div>
           ) : (
             assetActivities.map((log) => (
-              <div key={log.id} className="px-5 py-3.5">
+              <div key={log.id} className="py-3.5">
                 <div className="text-sm text-slate-900">{log.summary}</div>
                 <div className="mt-1 text-xs text-slate-400 tabular-nums">
                   {log.actorName} · {formatDateTimeId(log.createdAt)}
@@ -552,16 +553,18 @@ export function AssetDetailView({
       )}
 
       {tab === 'bookings' && (
-        <div className="rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
+        <div className="border-y border-slate-200 divide-y divide-slate-100">
           {assetBookings.length === 0 ? (
-            <div className="p-8 text-center text-sm text-slate-500">Aset ini belum pernah masuk jadwal booking.</div>
+            <div className="py-10 text-center text-xs text-slate-500">
+              Aset ini belum pernah masuk jadwal booking.
+            </div>
           ) : (
             assetBookings.map((b) => (
               <button
                 key={b.id}
                 type="button"
                 onClick={() => onSelectBooking(b.id)}
-                className="flex w-full items-center justify-between px-5 py-3.5 text-left hover:bg-slate-50"
+                className="flex w-full items-center justify-between py-3.5 px-1 text-left hover:bg-slate-50/70"
               >
                 <div>
                   <div className="text-sm font-medium text-slate-900">{b.title}</div>
@@ -577,18 +580,20 @@ export function AssetDetailView({
       )}
 
       {tab === 'reminders' && (
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <h3 className="text-sm font-semibold text-slate-900">Pengingat</h3>
-            <div className="mt-3 space-y-2.5">
+        <div className="grid gap-8 md:grid-cols-2">
+          <div>
+            <h3 className="text-sm font-medium text-slate-900 border-b border-slate-200 pb-2">Pengingat</h3>
+            <div className="divide-y divide-slate-100">
               {assetReminders.length === 0 ? (
-                <p className="text-xs text-slate-500">Tidak ada pengingat.</p>
+                <p className="py-6 text-xs text-slate-500">Tidak ada pengingat.</p>
               ) : (
                 assetReminders.map((r) => (
-                  <div key={r.id} className="flex items-center justify-between rounded-lg border border-slate-100 p-3">
+                  <div key={r.id} className="flex items-center justify-between py-3">
                     <div>
                       <div className="text-sm font-medium text-slate-900">{r.title}</div>
-                      <div className="text-xs text-slate-500 tabular-nums">Jatuh tempo: {formatDateId(r.dueDate)}</div>
+                      <div className="text-xs text-slate-500 tabular-nums">
+                        Jatuh tempo: {formatDateId(r.dueDate)}
+                      </div>
                     </div>
                     <StatusBadge status={r.status} />
                   </div>
@@ -596,14 +601,16 @@ export function AssetDetailView({
               )}
             </div>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <h3 className="text-sm font-semibold text-slate-900">Laporan Kendala</h3>
-            <div className="mt-3 space-y-2.5">
+          <div className="md:border-l md:border-slate-200 md:pl-8">
+            <h3 className="text-sm font-medium text-slate-900 border-b border-slate-200 pb-2">
+              Laporan Kendala
+            </h3>
+            <div className="divide-y divide-slate-100">
               {assetIssues.length === 0 ? (
-                <p className="text-xs text-slate-500">Tidak ada kendala dilaporkan.</p>
+                <p className="py-6 text-xs text-slate-500">Tidak ada kendala dilaporkan.</p>
               ) : (
                 assetIssues.map((i) => (
-                  <div key={i.id} className="flex items-center justify-between rounded-lg border border-slate-100 p-3">
+                  <div key={i.id} className="flex items-center justify-between py-3">
                     <div>
                       <div className="text-sm font-medium text-slate-900">{i.title}</div>
                       <div className="text-xs text-slate-500">Prioritas: {i.severity}</div>
@@ -618,21 +625,21 @@ export function AssetDetailView({
       )}
 
       {tab === 'stock' && (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto border-y border-slate-200">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500">
-                <th className="px-4 py-3">Jenis Pergerakan</th>
+              <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
+                <th className="py-3 pr-4">Jenis Pergerakan</th>
                 <th className="px-4 py-3">Perubahan</th>
                 <th className="px-4 py-3">Stok Setelah</th>
                 <th className="px-4 py-3">Catatan</th>
-                <th className="px-4 py-3">Oleh & Waktu</th>
+                <th className="py-3 pl-4">Oleh & Waktu</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {assetMovements.map((m) => (
                 <tr key={m.id}>
-                  <td className="px-4 py-3 font-medium text-slate-900">
+                  <td className="py-3 pr-4 font-medium text-slate-900">
                     {MOVEMENT_LABELS[m.movementType] ?? m.movementType}
                   </td>
                   <td className="px-4 py-3 font-mono tabular-nums">
@@ -640,7 +647,7 @@ export function AssetDetailView({
                   </td>
                   <td className="px-4 py-3 font-mono tabular-nums">{m.quantityAfter}</td>
                   <td className="px-4 py-3 text-xs text-slate-600">{m.note || '-'}</td>
-                  <td className="px-4 py-3 text-xs text-slate-500 tabular-nums">
+                  <td className="py-3 pl-4 text-xs text-slate-500 tabular-nums">
                     {m.performedByName} · {formatDateTimeId(m.createdAt)}
                   </td>
                 </tr>
@@ -689,7 +696,7 @@ export function AssetDetailView({
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white hover:bg-[#D95814]"
+              className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white hover:bg-[#D95814]"
             >
               {busy ? 'Memproses...' : 'Konfirmasi Serah Terima'}
             </button>
@@ -774,7 +781,7 @@ export function AssetDetailView({
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white"
+              className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white"
             >
               Simpan Perubahan
             </button>
@@ -866,7 +873,7 @@ export function AssetDetailView({
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white"
+              className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white"
             >
               Simpan Pergerakan
             </button>
@@ -926,7 +933,7 @@ export function AssetDetailView({
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white"
+              className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white"
             >
               Kirim Laporan
             </button>

@@ -152,207 +152,205 @@ export function QrScannerView({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">QR Scanner</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-slate-900">QR Scanner</h1>
         <p className="mt-0.5 text-sm text-slate-500">
           Pindai label QR dari kamera perangkat, unggah foto label, atau ketik kode aset untuk membuka datanya.
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid gap-8 lg:grid-cols-12 border-t border-slate-200 pt-6">
         <div className="lg:col-span-6 space-y-4">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-slate-900">Pemindai Kamera</h2>
-              <div className="flex items-center gap-2">
-                {!cameraActive ? (
-                  <button
-                    type="button"
-                    onClick={startCamera}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#D95814]"
-                  >
-                    <Camera className="h-3.5 w-3.5" />
-                    <span>Aktifkan Kamera</span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={stopCamera}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white"
-                  >
-                    <CameraOff className="h-3.5 w-3.5" />
-                    <span>Matikan Kamera</span>
-                  </button>
-                )}
-
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
-                  <Upload className="h-3.5 w-3.5" />
-                  <span>Unggah Gambar QR</span>
-                  <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
-                </label>
-              </div>
-            </div>
-
-            {cameraError && (
-              <div className="rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-800">
-                {cameraError}
-              </div>
-            )}
-
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-950 flex items-center justify-center">
-              {cameraActive ? (
-                <>
-                  <video ref={videoRef} className="h-full w-full object-cover" muted playsInline />
-                  <div className="pointer-events-none absolute inset-10 rounded-xl border-2 border-[#EF6820]/80" />
-                </>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-medium text-slate-900">Pemindai Kamera</h2>
+            <div className="flex items-center gap-2">
+              {!cameraActive ? (
+                <button
+                  type="button"
+                  onClick={startCamera}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#EF6820] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#D95814]"
+                >
+                  <Camera className="h-3.5 w-3.5" />
+                  <span>Aktifkan Kamera</span>
+                </button>
               ) : (
-                <div className="text-center text-slate-400 px-6">
-                  <QrCode className="mx-auto h-10 w-10 text-slate-500" />
-                  <p className="mt-2 text-xs">
-                    Arahkan label QR aset ke kamera atau gunakan pencarian kode di bawah.
-                  </p>
-                </div>
+                <button
+                  type="button"
+                  onClick={stopCamera}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-3 py-1.5 text-xs font-medium text-white"
+                >
+                  <CameraOff className="h-3.5 w-3.5" />
+                  <span>Matikan Kamera</span>
+                </button>
               )}
-              <canvas ref={canvasRef} className="hidden" />
+
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                <Upload className="h-3.5 w-3.5" />
+                <span>Unggah Gambar QR</span>
+                <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+              </label>
             </div>
+          </div>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                lookupCode(manualCode);
-              }}
-              className="flex gap-2"
-            >
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  value={manualCode}
-                  onChange={(e) => setManualCode(e.target.value)}
-                  placeholder="Ketik kode QR (mis. SHF-CAM001 atau KIT-DOC01)"
-                  className="w-full rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm font-mono"
-                />
-              </div>
-              <button
-                type="submit"
-                className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
-              >
-                Cari
-              </button>
-            </form>
+          {cameraError && (
+            <div className="border-y border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs text-amber-800">
+              {cameraError}
+            </div>
+          )}
 
-            {(assets.length > 0 || kits.length > 0) && (
-              <div className="pt-1">
-                <div className="text-xs text-slate-400 mb-1.5">Contoh kode di workspace ini:</div>
-                <div className="flex flex-wrap gap-1.5">
-                  {assets.slice(0, 4).map((a) => (
-                    <button
-                      key={a.id}
-                      type="button"
-                      onClick={() => {
-                        setManualCode(a.assetTag);
-                        lookupCode(a.assetTag);
-                      }}
-                      className="rounded border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-xs text-slate-700 hover:border-[#EF6820]"
-                    >
-                      {a.assetTag}
-                    </button>
-                  ))}
-                  {kits.slice(0, 2).map((k) => (
-                    <button
-                      key={k.id}
-                      type="button"
-                      onClick={() => {
-                        setManualCode(k.kitTag);
-                        lookupCode(k.kitTag);
-                      }}
-                      className="rounded border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-xs text-slate-700 hover:border-[#EF6820]"
-                    >
-                      {k.kitTag}
-                    </button>
-                  ))}
-                </div>
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-950 flex items-center justify-center">
+            {cameraActive ? (
+              <>
+                <video ref={videoRef} className="h-full w-full object-cover" muted playsInline />
+                <div className="pointer-events-none absolute inset-10 rounded-lg border-2 border-[#EF6820]/80" />
+              </>
+            ) : (
+              <div className="text-center text-slate-400 px-6">
+                <QrCode className="mx-auto h-10 w-10 text-slate-500" />
+                <p className="mt-2 text-xs">
+                  Arahkan label QR aset ke kamera atau gunakan pencarian kode di bawah.
+                </p>
               </div>
             )}
+            <canvas ref={canvasRef} className="hidden" />
           </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              lookupCode(manualCode);
+            }}
+            className="flex gap-2"
+          >
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                value={manualCode}
+                onChange={(e) => setManualCode(e.target.value)}
+                placeholder="Ketik kode QR (mis. SHF-CAM001 atau KIT-DOC01)"
+                className="w-full rounded-md border border-slate-200 bg-slate-50/50 pl-9 pr-3 py-2 text-sm font-mono focus:bg-white focus:border-[#EF6820] focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              className="rounded-md bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800"
+            >
+              Cari
+            </button>
+          </form>
+
+          {(assets.length > 0 || kits.length > 0) && (
+            <div className="pt-1">
+              <div className="text-xs text-slate-400 mb-1.5">Contoh kode di workspace ini:</div>
+              <div className="flex flex-wrap gap-1.5">
+                {assets.slice(0, 4).map((a) => (
+                  <button
+                    key={a.id}
+                    type="button"
+                    onClick={() => {
+                      setManualCode(a.assetTag);
+                      lookupCode(a.assetTag);
+                    }}
+                    className="rounded border border-slate-200 bg-white px-2 py-1 font-mono text-xs text-slate-700 hover:border-[#EF6820]"
+                  >
+                    {a.assetTag}
+                  </button>
+                ))}
+                {kits.slice(0, 2).map((k) => (
+                  <button
+                    key={k.id}
+                    type="button"
+                    onClick={() => {
+                      setManualCode(k.kitTag);
+                      lookupCode(k.kitTag);
+                    }}
+                    className="rounded border border-slate-200 bg-white px-2 py-1 font-mono text-xs text-slate-700 hover:border-[#EF6820]"
+                  >
+                    {k.kitTag}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
-        <div className="lg:col-span-6">
-          <div className="rounded-xl border border-slate-200 bg-white p-6">
-            <h2 className="text-sm font-semibold text-slate-900">Hasil Pemindaian</h2>
+        <div className="lg:col-span-6 lg:border-l lg:border-slate-200 lg:pl-8">
+          <h2 className="text-sm font-medium text-slate-900 border-b border-slate-200 pb-2.5">
+            Hasil Pemindaian
+          </h2>
 
-            {lookupError && (
-              <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                {lookupError}
-              </div>
-            )}
+          {lookupError && (
+            <div className="mt-4 border-y border-red-200 bg-red-50/70 px-3.5 py-2.5 text-xs text-red-700">
+              {lookupError}
+            </div>
+          )}
 
-            {!result && !lookupError && (
-              <p className="mt-4 text-sm text-slate-500">
-                Belum ada kode yang dipindai. Data aset atau paket kit akan muncul di sini beserta tombol aksi cepat.
-              </p>
-            )}
+          {!result && !lookupError && (
+            <p className="mt-4 text-sm text-slate-500">
+              Belum ada kode yang dipindai. Data aset atau paket kit akan muncul di sini beserta tombol aksi cepat.
+            </p>
+          )}
 
-            {result && result.type === 'asset' && (
-              <div className="mt-4 space-y-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <div className="font-mono text-xs text-[#EF6820]">{result.item.assetTag}</div>
-                    <h3 className="mt-0.5 text-lg font-bold text-slate-900">{result.item.name}</h3>
-                    <p className="mt-1 text-xs text-slate-500">{result.item.description || '-'}</p>
-                  </div>
-                  <StatusBadge status={result.item.status} />
+          {result && result.type === 'asset' && (
+            <div className="mt-4 space-y-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="font-mono text-xs text-[#EF6820]">{result.item.assetTag}</div>
+                  <h3 className="mt-0.5 text-base font-medium text-slate-900">{result.item.name}</h3>
+                  <p className="mt-1 text-xs text-slate-500">{result.item.description || '-'}</p>
                 </div>
+                <StatusBadge status={result.item.status} />
+              </div>
 
-                {auditToast && (
-                  <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
-                    {auditToast}
-                  </div>
+              {auditToast && (
+                <div className="border-y border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs text-emerald-800">
+                  {auditToast}
+                </div>
+              )}
+
+              <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => onOpenAsset(result.item.id)}
+                  className="rounded-md bg-[#EF6820] px-4 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
+                >
+                  Buka Detail & Aksi Aset
+                </button>
+                {activeAudit && (
+                  <button
+                    type="button"
+                    onClick={() => handleMarkFoundInAudit(result.item.id)}
+                    className="rounded-md border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  >
+                    Tandai Found di Audit Aktif
+                  </button>
                 )}
-
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() => onOpenAsset(result.item.id)}
-                    className="rounded-lg bg-[#EF6820] px-4 py-2 text-xs font-semibold text-white hover:bg-[#D95814]"
-                  >
-                    Buka Detail & Aksi Aset
-                  </button>
-                  {activeAudit && (
-                    <button
-                      type="button"
-                      onClick={() => handleMarkFoundInAudit(result.item.id)}
-                      className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
-                    >
-                      Tandai Found di Audit Aktif
-                    </button>
-                  )}
-                </div>
               </div>
-            )}
+            </div>
+          )}
 
-            {result && result.type === 'kit' && (
-              <div className="mt-4 space-y-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <div className="font-mono text-xs text-[#EF6820]">{result.item.kitTag}</div>
-                    <h3 className="mt-0.5 text-lg font-bold text-slate-900">{result.item.name}</h3>
-                    <p className="mt-1 text-xs text-slate-500">{result.item.description || '-'}</p>
-                  </div>
-                  <StatusBadge status={result.item.status} />
+          {result && result.type === 'kit' && (
+            <div className="mt-4 space-y-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="font-mono text-xs text-[#EF6820]">{result.item.kitTag}</div>
+                  <h3 className="mt-0.5 text-base font-medium text-slate-900">{result.item.name}</h3>
+                  <p className="mt-1 text-xs text-slate-500">{result.item.description || '-'}</p>
                 </div>
-
-                <div className="pt-2 border-t border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() => onOpenKit(result.item.id)}
-                    className="rounded-lg bg-[#EF6820] px-4 py-2 text-xs font-semibold text-white hover:bg-[#D95814]"
-                  >
-                    Buka Detail Kit
-                  </button>
-                </div>
+                <StatusBadge status={result.item.status} />
               </div>
-            )}
-          </div>
+
+              <div className="pt-3 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => onOpenKit(result.item.id)}
+                  className="rounded-md bg-[#EF6820] px-4 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
+                >
+                  Buka Detail Kit
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

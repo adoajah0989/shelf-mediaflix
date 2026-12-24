@@ -1,5 +1,5 @@
 import express from 'express';
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, inArray } from 'drizzle-orm';
 import { db } from '../db/index.ts';
 import {
   activityLogs,
@@ -27,6 +27,7 @@ import {
   getOrCreateUser,
   getWorkspaceContext,
   logActivity,
+  sendRouteError,
 } from './rbac.ts';
 import { seedStarterWorkspace } from './seed.ts';
 
@@ -42,7 +43,7 @@ workspaceRouter.get('/me', async (req: AuthRequest, res) => {
     const name = typeof req.user!.name === 'string' ? req.user!.name : undefined;
     const picture = typeof req.user!.picture === 'string' ? req.user!.picture : undefined;
 
-    const user = await getOrCreateUser(uid, email, name, picture);
+    const user = await getOrCreateUser(uid, email, name, picture, true);
 
     const memberships = await db
       .select({
@@ -70,7 +71,7 @@ workspaceRouter.get('/me', async (req: AuthRequest, res) => {
     });
   } catch (error) {
     console.error('Failed to fetch /api/me:', error);
-    res.status(500).json({ error: 'Gagal memuat profil pengguna.' });
+    sendRouteError(res, error, 'Gagal memuat profil pengguna.');
   }
 });
 
@@ -149,7 +150,7 @@ workspaceRouter.post('/workspaces', async (req: AuthRequest, res) => {
     });
   } catch (error) {
     console.error('Failed to create workspace:', error);
-    res.status(500).json({ error: 'Gagal membuat workspace baru.' });
+    sendRouteError(res, error, 'Gagal membuat workspace baru.');
   }
 });
 
@@ -244,7 +245,7 @@ workspaceRouter.patch('/workspaces/:wid', async (req: AuthRequest, res) => {
     res.json({ workspace: updated });
   } catch (error) {
     console.error('Failed to update workspace:', error);
-    res.status(500).json({ error: 'Gagal memperbarui pengaturan workspace.' });
+    sendRouteError(res, error, 'Gagal memperbarui pengaturan workspace.');
   }
 });
 
@@ -305,21 +306,28 @@ workspaceRouter.get('/workspaces/:wid/bootstrap', async (req: AuthRequest, res) 
     ]);
 
     const kitIds = kitsList.map((k) => k.id);
-    const allKitItems = kitIds.length > 0 ? await db.select().from(kitItems) : [];
+    const allKitItems =
+      kitIds.length > 0 ? await db.select().from(kitItems).where(inArray(kitItems.kitId, kitIds)) : [];
     const kitsWithItems = kitsList.map((k) => ({
       ...k,
       items: allKitItems.filter((ki) => ki.kitId === k.id),
     }));
 
     const bookingIds = allBookingsRaw.map((b) => b.id);
-    const allBookingItems = bookingIds.length > 0 ? await db.select().from(bookingItems) : [];
+    const allBookingItems =
+      bookingIds.length > 0
+        ? await db.select().from(bookingItems).where(inArray(bookingItems.bookingId, bookingIds))
+        : [];
     const bookingsWithItems = allBookingsRaw.map((b) => ({
       ...b,
       items: allBookingItems.filter((bi) => bi.bookingId === b.id),
     }));
 
     const auditIds = auditsList.map((a) => a.id);
-    const allAuditItems = auditIds.length > 0 ? await db.select().from(auditItems) : [];
+    const allAuditItems =
+      auditIds.length > 0
+        ? await db.select().from(auditItems).where(inArray(auditItems.auditId, auditIds))
+        : [];
     const auditsWithItems = auditsList.map((a) => ({
       ...a,
       items: allAuditItems.filter((ai) => ai.auditId === a.id),
@@ -345,7 +353,7 @@ workspaceRouter.get('/workspaces/:wid/bootstrap', async (req: AuthRequest, res) 
     });
   } catch (error) {
     console.error('Bootstrap failed:', error);
-    res.status(500).json({ error: 'Gagal memuat data workspace.' });
+    sendRouteError(res, error, 'Gagal memuat data workspace.');
   }
 });
 

@@ -231,7 +231,7 @@ export function BookingsView({
             </button>
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-xl font-bold text-slate-900">{activeBooking.title}</h1>
+                <h1 className="text-lg font-semibold text-slate-900">{activeBooking.title}</h1>
                 <StatusBadge status={activeBooking.status} />
                 {activeBooking.approvalStatus === 'pending' && (
                   <StatusBadge status="pending" label="Menunggu Persetujuan" />
@@ -254,7 +254,7 @@ export function BookingsView({
                   type="button"
                   disabled={busy}
                   onClick={() => runBookingAction(activeBooking.id, 'reserve')}
-                  className="rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#D95814]"
+                  className="rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
                 >
                   Reserve Jadwal
                 </button>
@@ -275,7 +275,7 @@ export function BookingsView({
                   type="button"
                   disabled={busy}
                   onClick={() => runBookingAction(activeBooking.id, 'approve', { decision: 'approved' })}
-                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white"
+                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-medium text-white"
                 >
                   <Check className="h-3.5 w-3.5" />
                   <span>Setujui</span>
@@ -299,7 +299,7 @@ export function BookingsView({
                   type="button"
                   disabled={busy}
                   onClick={() => runBookingAction(activeBooking.id, 'checkout')}
-                  className="rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#D95814]"
+                  className="rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
                 >
                   Check Out Barang
                 </button>
@@ -312,7 +312,7 @@ export function BookingsView({
                     type="button"
                     disabled={busy}
                     onClick={openCheckinDialog}
-                    className="rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#D95814]"
+                    className="rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
                   >
                     Check In (Sebagian / Penuh)
                   </button>
@@ -364,9 +364,9 @@ export function BookingsView({
           </div>
         )}
 
-        <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-          <div className="border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-900">
+        <div className="overflow-x-auto border-y border-slate-200">
+          <div className="border-b border-slate-200 py-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-medium text-slate-900">
               Daftar Peralatan ({activeBooking.items.length} baris)
             </h2>
             {activeBooking.notes && (
@@ -375,13 +375,13 @@ export function BookingsView({
           </div>
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500">
-                <th className="px-5 py-3">Item</th>
-                <th className="px-5 py-3">Tipe</th>
-                <th className="px-5 py-3">Dipesan</th>
-                <th className="px-5 py-3">Check Out</th>
-                <th className="px-5 py-3">Sudah Kembali</th>
-                <th className="px-5 py-3">Sisa Belum Kembali</th>
+              <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
+                <th className="py-3 pr-4">Item</th>
+                <th className="px-4 py-3">Tipe</th>
+                <th className="px-4 py-3">Dipesan</th>
+                <th className="px-4 py-3">Check Out</th>
+                <th className="px-4 py-3">Sudah Kembali</th>
+                <th className="py-3 pl-4">Sisa Belum Kembali</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -393,18 +393,18 @@ export function BookingsView({
                 const remaining = Math.max(0, bi.quantityCheckedOut - bi.quantityCheckedIn);
                 return (
                   <tr key={bi.id}>
-                    <td className="px-5 py-3 font-medium text-slate-900">{label}</td>
-                    <td className="px-5 py-3 text-xs text-slate-500">
+                    <td className="py-3 pr-4 font-medium text-slate-900">{label}</td>
+                    <td className="px-4 py-3 text-xs text-slate-500">
                       {bi.itemType === 'kit' ? 'Paket Kit' : 'Aset'}
                     </td>
-                    <td className="px-5 py-3 font-mono tabular-nums">{bi.quantityRequested}</td>
-                    <td className="px-5 py-3 font-mono tabular-nums">{bi.quantityCheckedOut}</td>
-                    <td className="px-5 py-3 font-mono tabular-nums text-emerald-700">
+                    <td className="px-4 py-3 font-mono tabular-nums">{bi.quantityRequested}</td>
+                    <td className="px-4 py-3 font-mono tabular-nums">{bi.quantityCheckedOut}</td>
+                    <td className="px-4 py-3 font-mono tabular-nums text-emerald-700">
                       {bi.quantityCheckedIn}
                     </td>
-                    <td className="px-5 py-3 font-mono tabular-nums">
+                    <td className="py-3 pl-4 font-mono tabular-nums">
                       {remaining > 0 ? (
-                        <span className="font-semibold text-amber-700">{remaining}</span>
+                        <span className="font-medium text-amber-700">{remaining}</span>
                       ) : (
                         <span className="text-slate-400">0</span>
                       )}
@@ -468,7 +468,7 @@ export function BookingsView({
               <button
                 type="submit"
                 disabled={busy}
-                className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white"
+                className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white"
               >
                 Konfirmasi Check In
               </button>
@@ -507,7 +507,7 @@ export function BookingsView({
               <button
                 type="submit"
                 disabled={busy}
-                className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white"
+                className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white"
               >
                 Simpan Perpanjangan
               </button>
@@ -522,7 +522,7 @@ export function BookingsView({
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Bookings</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">Bookings</h1>
           <p className="mt-0.5 text-sm text-slate-500">
             Peminjaman peralatan terjadwal dengan deteksi bentrok jadwal dan check-in bertahap.
           </p>
@@ -557,7 +557,7 @@ export function BookingsView({
               setErrorMsg('');
               setCreateOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#D95814]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
           >
             <Plus className="h-4 w-4" />
             <span>Buat Booking</span>
@@ -567,7 +567,7 @@ export function BookingsView({
 
       {/* Status Filter Tabs */}
       {viewMode === 'list' && (
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1 border-b border-slate-200">
           {(
             [
               { id: 'all', label: 'Semua' },
@@ -584,10 +584,10 @@ export function BookingsView({
               key={tab.id}
               type="button"
               onClick={() => setStatusFilter(tab.id)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`border-b-2 px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
                 statusFilter === tab.id
-                  ? 'bg-slate-900 text-white'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                  ? 'border-[#EF6820] text-[#EF6820]'
+                  : 'border-transparent text-slate-500 hover:text-slate-900'
               }`}
             >
               {tab.label}
@@ -597,9 +597,9 @@ export function BookingsView({
       )}
 
       {viewMode === 'calendar' ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-medium text-slate-900">
               {calMonth.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })}
             </h2>
             <div className="flex items-center gap-1.5">
@@ -608,7 +608,7 @@ export function BookingsView({
                 onClick={() =>
                   setCalMonth(new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1))
                 }
-                className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50"
+                className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -617,7 +617,7 @@ export function BookingsView({
                 onClick={() =>
                   setCalMonth(new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1))
                 }
-                className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50"
+                className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -628,7 +628,7 @@ export function BookingsView({
             {['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].map((day) => (
               <div
                 key={day}
-                className="border-r border-b border-slate-200 bg-slate-50 px-2 py-2 font-semibold text-slate-500 text-center"
+                className="border-r border-b border-slate-200 bg-slate-50/70 px-2 py-2 font-medium text-slate-500 text-center"
               >
                 {day}
               </div>
@@ -638,7 +638,7 @@ export function BookingsView({
                 return (
                   <div
                     key={`empty-${idx}`}
-                    className="min-h-24 border-r border-b border-slate-200 bg-slate-50/40 p-1.5"
+                    className="min-h-24 border-r border-b border-slate-200 bg-slate-50/30 p-1.5"
                   />
                 );
               }
@@ -689,15 +689,15 @@ export function BookingsView({
           onAction={() => setCreateOpen(true)}
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto border-b border-slate-200">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500">
-                <th className="px-4 py-3">Nama Peminjaman</th>
+              <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
+                <th className="py-3 pr-4">Nama Peminjaman</th>
                 <th className="px-4 py-3">Penanggung Jawab</th>
                 <th className="px-4 py-3">Waktu Mulai – Selesai</th>
                 <th className="px-4 py-3">Item</th>
-                <th className="px-4 py-3">Status</th>
+                <th className="py-3 pl-4">Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -707,15 +707,15 @@ export function BookingsView({
                   <tr
                     key={b.id}
                     onClick={() => onSelectBooking(b.id)}
-                    className="cursor-pointer hover:bg-slate-50 transition-colors"
+                    className="cursor-pointer hover:bg-slate-50/80 transition-colors"
                   >
-                    <td className="px-4 py-3 font-semibold text-slate-900">{b.title}</td>
+                    <td className="py-3 pr-4 font-medium text-slate-900">{b.title}</td>
                     <td className="px-4 py-3 text-slate-600">{holder?.displayName ?? '-'}</td>
                     <td className="px-4 py-3 text-xs text-slate-600 tabular-nums">
                       {formatDateId(b.startDate)} – {formatDateId(b.endDate)}
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-600 tabular-nums">{b.items.length} item</td>
-                    <td className="px-4 py-3">
+                    <td className="py-3 pl-4">
                       <StatusBadge status={b.status} />
                     </td>
                   </tr>
@@ -913,7 +913,7 @@ export function BookingsView({
               type="button"
               disabled={busy || !title.trim() || pickedItems.length === 0}
               onClick={() => handleCreateBooking(true)}
-              className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white hover:bg-[#D95814] disabled:opacity-50"
+              className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white hover:bg-[#D95814] disabled:opacity-50"
             >
               {busy ? 'Memeriksa...' : 'Reserve Jadwal'}
             </button>

@@ -3,6 +3,7 @@
   "appId": "1:741068987034:web:5009c669528e8beb3c5d23",
   "apiKey": "AIzaSyCX-q_0Sf_xHRgsB9E4Oi12V-fsVYCpTMo",
   "authDomain": "inspired-hallway-z2sm5.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-shelf-a05d15a6-ea98-4bfe-9302-0511e58b0370",
   "storageBucket": "inspired-hallway-z2sm5.firebasestorage.app",
   "messagingSenderId": "741068987034",
   "measurementId": "",

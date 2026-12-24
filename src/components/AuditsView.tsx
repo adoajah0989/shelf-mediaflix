@@ -140,7 +140,7 @@ export function AuditsView({
             </button>
             <div>
               <div className="flex items-center gap-2.5">
-                <h1 className="text-xl font-bold text-slate-900">{activeAudit.title}</h1>
+                <h1 className="text-lg font-semibold text-slate-900">{activeAudit.title}</h1>
                 <StatusBadge status={activeAudit.status} />
               </div>
               <div className="mt-0.5 text-xs text-slate-500">
@@ -157,7 +157,7 @@ export function AuditsView({
                   type="button"
                   disabled={busy}
                   onClick={() => handleAuditStatus('active')}
-                  className="rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-semibold text-white"
+                  className="rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-medium text-white"
                 >
                   Mulai Audit
                 </button>
@@ -168,7 +168,7 @@ export function AuditsView({
                     type="button"
                     disabled={busy}
                     onClick={() => handleAuditStatus('completed')}
-                    className="rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                    className="rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-emerald-700"
                   >
                     Selesaikan Audit
                   </button>
@@ -197,28 +197,28 @@ export function AuditsView({
         </div>
 
         {/* Counters (F6) */}
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="grid grid-cols-2 border-y border-slate-200 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+          <div className="py-3.5 sm:px-5 first:sm:pl-0">
             <div className="text-xs text-slate-500">Pending</div>
-            <div className="mt-1 text-2xl font-bold text-amber-700 tabular-nums">{counts.pending}</div>
+            <div className="mt-1 text-2xl font-medium tracking-tight text-amber-700 tabular-nums">{counts.pending}</div>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="py-3.5 sm:px-5">
             <div className="text-xs text-slate-500">Found (Ditemukan)</div>
-            <div className="mt-1 text-2xl font-bold text-emerald-700 tabular-nums">{counts.found}</div>
+            <div className="mt-1 text-2xl font-medium tracking-tight text-emerald-700 tabular-nums">{counts.found}</div>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="py-3.5 sm:px-5">
             <div className="text-xs text-slate-500">Missing (Hilang)</div>
-            <div className="mt-1 text-2xl font-bold text-red-700 tabular-nums">{counts.missing}</div>
+            <div className="mt-1 text-2xl font-medium tracking-tight text-red-700 tabular-nums">{counts.missing}</div>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="py-3.5 sm:px-5 last:sm:pr-0">
             <div className="text-xs text-slate-500">Unexpected (Tak Terduga)</div>
-            <div className="mt-1 text-2xl font-bold text-violet-700 tabular-nums">{counts.unexpected}</div>
+            <div className="mt-1 text-2xl font-medium tracking-tight text-violet-700 tabular-nums">{counts.unexpected}</div>
           </div>
         </div>
 
         {/* Scan Input Bar */}
         {canManageAudits && ['pending', 'active'].includes(activeAudit.status) && (
-          <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+          <div className="space-y-2">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -234,13 +234,13 @@ export function AuditsView({
                   value={scanCode}
                   onChange={(e) => setScanCode(e.target.value)}
                   placeholder="Masukkan / pindai kode QR aset (mis. SHF-LAP002 — aset di luar cakupan otomatis ditandai Unexpected)"
-                  className="w-full rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm font-mono"
+                  className="w-full rounded-md border border-slate-200 bg-slate-50/50 pl-9 pr-3 py-2 text-sm font-mono focus:bg-white focus:border-[#EF6820] focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
                 disabled={busy || !scanCode.trim()}
-                className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white hover:bg-[#D95814] disabled:opacity-50"
+                className="rounded-md bg-[#EF6820] px-4 py-2 text-xs font-medium text-white hover:bg-[#D95814] disabled:opacity-50 whitespace-nowrap"
               >
                 Catat Pemindaian
               </button>
@@ -250,16 +250,16 @@ export function AuditsView({
         )}
 
         {/* Audit Items Table */}
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto border-y border-slate-200">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500">
-                <th className="px-4 py-3">Aset</th>
+              <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
+                <th className="py-3 pr-4">Aset</th>
                 <th className="px-4 py-3">Kode QR</th>
                 <th className="px-4 py-3">Status Audit</th>
                 <th className="px-4 py-3">Waktu Pindai</th>
                 {canManageAudits && ['pending', 'active'].includes(activeAudit.status) && (
-                  <th className="px-4 py-3 text-right">Tandai Cepat</th>
+                  <th className="py-3 pl-4 text-right">Tandai Cepat</th>
                 )}
               </tr>
             </thead>
@@ -269,7 +269,7 @@ export function AuditsView({
                 if (!asset) return null;
                 return (
                   <tr key={ai.id}>
-                    <td className="px-4 py-3 font-medium text-slate-900">{asset.name}</td>
+                    <td className="py-3 pr-4 font-medium text-slate-900">{asset.name}</td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-600">{asset.assetTag}</td>
                     <td className="px-4 py-3">
                       <StatusBadge status={ai.scanStatus} />
@@ -278,11 +278,11 @@ export function AuditsView({
                       {ai.scannedAt ? formatDateTimeId(ai.scannedAt) : '-'}
                     </td>
                     {canManageAudits && ['pending', 'active'].includes(activeAudit.status) && (
-                      <td className="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+                      <td className="py-3 pl-4 text-right space-x-1.5 whitespace-nowrap">
                         <button
                           type="button"
                           onClick={() => handleScanItem({ assetId: asset.id, scanStatus: 'found' })}
-                          className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-100"
+                          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-50"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           <span>Found</span>
@@ -290,7 +290,7 @@ export function AuditsView({
                         <button
                           type="button"
                           onClick={() => handleScanItem({ assetId: asset.id, scanStatus: 'missing' })}
-                          className="inline-flex items-center gap-1 rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-800 hover:bg-red-100"
+                          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-50"
                         >
                           <XCircle className="h-3.5 w-3.5" />
                           <span>Missing</span>
@@ -305,14 +305,14 @@ export function AuditsView({
         </div>
 
         {/* Notes */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <label className="block text-xs font-semibold text-slate-700">Catatan Audit</label>
+        <div className="pt-2">
+          <label className="block text-xs font-medium text-slate-700">Catatan Audit</label>
           <textarea
             rows={2}
             value={auditNotes || activeAudit.notes || ''}
             onChange={(e) => setAuditNotes(e.target.value)}
             placeholder="Tambahkan temuan lapangan atau catatan penyelesaian audit..."
-            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="mt-1.5 w-full rounded-md border border-slate-200 px-3 py-2 text-sm focus:border-[#EF6820] focus:outline-none"
           />
         </div>
       </div>
@@ -323,7 +323,7 @@ export function AuditsView({
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Audits</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">Audits</h1>
           <p className="mt-0.5 text-sm text-slate-500">
             Pemeriksaan fisik inventaris dengan status Pending, Found, Missing, dan Unexpected.
           </p>
@@ -332,7 +332,7 @@ export function AuditsView({
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#D95814]"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#EF6820] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
           >
             <Plus className="h-4 w-4" />
             <span>Buat Audit Baru</span>
@@ -348,33 +348,44 @@ export function AuditsView({
           onAction={canManageAudits ? () => setCreateOpen(true) : undefined}
         />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {audits.map((a) => {
-            const foundCount = a.items.filter((i) => i.scanStatus === 'found').length;
-            const assignee = members.find((m) => m.id === a.assigneeMemberId);
-            return (
-              <button
-                key={a.id}
-                type="button"
-                onClick={() => onSelectAudit(a.id)}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 text-left hover:border-slate-300 transition-colors"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <ClipboardCheck className="h-4 w-4 text-[#EF6820]" />
-                    <StatusBadge status={a.status} />
-                  </div>
-                  <h2 className="mt-3 text-base font-semibold text-slate-900">{a.title}</h2>
-                  <div className="mt-1 text-xs text-slate-500">
-                    Petugas: {assignee?.displayName ?? '-'}
-                  </div>
-                </div>
-                <div className="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 tabular-nums">
-                  {foundCount} / {a.items.length} aset ditemukan
-                </div>
-              </button>
-            );
-          })}
+        <div className="overflow-x-auto border-y border-slate-200">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
+                <th className="py-3 pr-4">Judul Audit</th>
+                <th className="px-4 py-3">Petugas</th>
+                <th className="px-4 py-3">Progres Verifikasi</th>
+                <th className="py-3 pl-4">Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {audits.map((a) => {
+                const foundCount = a.items.filter((i) => i.scanStatus === 'found').length;
+                const assignee = members.find((m) => m.id === a.assigneeMemberId);
+                return (
+                  <tr
+                    key={a.id}
+                    onClick={() => onSelectAudit(a.id)}
+                    className="cursor-pointer hover:bg-slate-50/80 transition-colors"
+                  >
+                    <td className="py-3 pr-4">
+                      <div className="flex items-center gap-2 font-medium text-slate-900">
+                        <ClipboardCheck className="h-3.5 w-3.5 text-[#EF6820] shrink-0" />
+                        <span>{a.title}</span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-xs text-slate-600">{assignee?.displayName ?? '-'}</td>
+                    <td className="px-4 py-3 text-xs text-slate-600 tabular-nums">
+                      {foundCount} / {a.items.length} aset ditemukan
+                    </td>
+                    <td className="py-3 pl-4">
+                      <StatusBadge status={a.status} />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       )}
 
@@ -457,7 +468,7 @@ export function AuditsView({
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white"
+              className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white"
             >
               Buat Audit
             </button>

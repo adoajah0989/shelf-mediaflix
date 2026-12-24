@@ -70,7 +70,7 @@ export function RemindersView({
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Reminders</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">Reminders</h1>
           <p className="mt-0.5 text-sm text-slate-500">
             Pengingat perawatan berkala, kalibrasi, atau perpanjangan lisensi aset.
           </p>
@@ -79,7 +79,7 @@ export function RemindersView({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#D95814]"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#EF6820] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
           >
             <Plus className="h-4 w-4" />
             <span>Tambah Pengingat</span>
@@ -95,16 +95,16 @@ export function RemindersView({
           onAction={canManage ? () => setOpen(true) : undefined}
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto border-y border-slate-200">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500">
-                <th className="px-4 py-3">Pengingat</th>
+              <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
+                <th className="py-3 pr-4">Pengingat</th>
                 <th className="px-4 py-3">Aset Terkait</th>
                 <th className="px-4 py-3">Jatuh Tempo</th>
                 <th className="px-4 py-3">Penanggung Jawab</th>
                 <th className="px-4 py-3">Status</th>
-                {canManage && <th className="px-4 py-3 text-right">Aksi</th>}
+                {canManage && <th className="py-3 pl-4 text-right">Aksi</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -112,8 +112,8 @@ export function RemindersView({
                 const asset = assets.find((a) => a.id === r.assetId);
                 const member = members.find((m) => m.id === r.assignedMemberId);
                 return (
-                  <tr key={r.id}>
-                    <td className="px-4 py-3">
+                  <tr key={r.id} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="py-3 pr-4">
                       <div className="font-medium text-slate-900">{r.title}</div>
                       {r.notes && <div className="text-xs text-slate-500">{r.notes}</div>}
                     </td>
@@ -124,12 +124,12 @@ export function RemindersView({
                       <StatusBadge status={r.status} />
                     </td>
                     {canManage && (
-                      <td className="px-4 py-3 text-right space-x-2">
+                      <td className="py-3 pl-4 text-right space-x-2">
                         {r.status === 'open' && (
                           <button
                             type="button"
                             onClick={() => handleStatus(r.id, 'completed')}
-                            className="inline-flex items-center gap-1 rounded border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800"
+                            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-emerald-700 hover:border-emerald-200 hover:bg-emerald-50"
                           >
                             <Check className="h-3.5 w-3.5" />
                             <span>Selesai</span>
@@ -197,7 +197,7 @@ export function RemindersView({
             <button type="button" onClick={() => setOpen(false)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm">
               Batal
             </button>
-            <button type="submit" disabled={busy} className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white">
+            <button type="submit" disabled={busy} className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white">
               Simpan
             </button>
           </div>
@@ -257,7 +257,7 @@ export function IssuesView({
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Issues</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">Issues</h1>
           <p className="mt-0.5 text-sm text-slate-500">
             Laporan kerusakan atau kendala teknis peralatan dari anggota tim.
           </p>
@@ -269,7 +269,7 @@ export function IssuesView({
               setAssetId(String(assets[0]?.id ?? ''));
               setOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#D95814]"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#EF6820] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
           >
             <Plus className="h-4 w-4" />
             <span>Laporkan Masalah</span>
@@ -283,16 +283,16 @@ export function IssuesView({
           description="Seluruh peralatan berada dalam kondisi operasional yang baik."
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto border-y border-slate-200">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500">
-                <th className="px-4 py-3">Kendala</th>
+              <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
+                <th className="py-3 pr-4">Kendala</th>
                 <th className="px-4 py-3">Aset</th>
                 <th className="px-4 py-3">Pelapor</th>
                 <th className="px-4 py-3">Prioritas</th>
                 <th className="px-4 py-3">Status</th>
-                {canManage && <th className="px-4 py-3 text-right">Tindak Lanjut</th>}
+                {canManage && <th className="py-3 pl-4 text-right">Tindak Lanjut</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -300,8 +300,8 @@ export function IssuesView({
                 const asset = assets.find((a) => a.id === i.assetId);
                 const reporter = members.find((m) => m.id === i.reportedByMemberId);
                 return (
-                  <tr key={i.id}>
-                    <td className="px-4 py-3">
+                  <tr key={i.id} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="py-3 pr-4">
                       <div className="font-medium text-slate-900">{i.title}</div>
                       {i.description && <div className="text-xs text-slate-500">{i.description}</div>}
                     </td>
@@ -324,12 +324,12 @@ export function IssuesView({
                       <StatusBadge status={i.status} />
                     </td>
                     {canManage && (
-                      <td className="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+                      <td className="py-3 pl-4 text-right space-x-2 whitespace-nowrap">
                         {i.status === 'open' && (
                           <button
                             type="button"
                             onClick={() => handleStatus(i.id, 'in_progress')}
-                            className="rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
+                            className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
                           >
                             Proses
                           </button>
@@ -338,7 +338,7 @@ export function IssuesView({
                           <button
                             type="button"
                             onClick={() => handleStatus(i.id, 'resolved')}
-                            className="rounded border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800"
+                            className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-emerald-700 hover:border-emerald-200 hover:bg-emerald-50"
                           >
                             Selesaikan
                           </button>
@@ -405,7 +405,7 @@ export function IssuesView({
             <button type="button" onClick={() => setOpen(false)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm">
               Batal
             </button>
-            <button type="submit" disabled={busy} className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white">
+            <button type="submit" disabled={busy} className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white">
               Kirim Laporan
             </button>
           </div>
@@ -452,7 +452,7 @@ export function ReportsView({ data }: { data: WorkspaceBootstrap }) {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Reports</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">Reports</h1>
           <p className="mt-0.5 text-sm text-slate-500">
             Ringkasan nilai aset, sebaran per kategori/lokasi, dan statistik peminjaman.
           </p>
@@ -460,23 +460,23 @@ export function ReportsView({ data }: { data: WorkspaceBootstrap }) {
         <button
           type="button"
           onClick={exportFullReport}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+          className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
         >
           <Download className="h-3.5 w-3.5" />
           <span>Unduh Laporan CSV</span>
         </button>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+      <div className="grid border-y border-slate-200 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+        <div className="py-4 sm:pr-5">
           <div className="text-xs text-slate-500">Estimasi Nilai Inventaris</div>
-          <div className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+          <div className="mt-1.5 text-2xl font-medium tracking-tight text-slate-900 tabular-nums">
             {formatCurrency(totalValue, workspace.defaultCurrency)}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="py-4 sm:px-5">
           <div className="text-xs text-slate-500">Tingkat Ketersediaan Aset Satuan</div>
-          <div className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+          <div className="mt-1.5 text-2xl font-medium tracking-tight text-slate-900 tabular-nums">
             {assets.filter((a) => a.trackingType === 'individual').length > 0
               ? `${Math.round(
                   (assets.filter((a) => a.trackingType === 'individual' && a.status === 'available').length /
@@ -486,28 +486,28 @@ export function ReportsView({ data }: { data: WorkspaceBootstrap }) {
               : '0%'}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="py-4 sm:pl-5">
           <div className="text-xs text-slate-500">Total Booking Tercatat</div>
-          <div className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">{bookings.length}</div>
+          <div className="mt-1.5 text-2xl font-medium tracking-tight text-slate-900 tabular-nums">{bookings.length}</div>
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+      <div className="grid gap-8 md:grid-cols-2">
+        <div>
           <h2 className="text-sm font-semibold text-slate-900 mb-4">Sebaran per Kategori</h2>
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             {categories.map((c) => {
               const count = assets.filter((a) => a.categoryId === c.id).length;
               const pct = assets.length > 0 ? Math.round((count / assets.length) * 100) : 0;
               return (
-                <div key={c.id} className="space-y-1">
+                <div key={c.id} className="space-y-1.5">
                   <div className="flex justify-between text-xs">
                     <span className="font-medium text-slate-800">{c.name}</span>
                     <span className="font-mono tabular-nums text-slate-500">
                       {count} aset ({pct}%)
                     </span>
                   </div>
-                  <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
                     <div className="h-full bg-[#EF6820]" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
@@ -516,21 +516,21 @@ export function ReportsView({ data }: { data: WorkspaceBootstrap }) {
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="md:border-l md:border-slate-200 md:pl-8">
           <h2 className="text-sm font-semibold text-slate-900 mb-4">Sebaran per Lokasi</h2>
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             {locations.map((l) => {
               const count = assets.filter((a) => a.locationId === l.id).length;
               const pct = assets.length > 0 ? Math.round((count / assets.length) * 100) : 0;
               return (
-                <div key={l.id} className="space-y-1">
+                <div key={l.id} className="space-y-1.5">
                   <div className="flex justify-between text-xs">
                     <span className="font-medium text-slate-800">{l.name}</span>
                     <span className="font-mono tabular-nums text-slate-500">
                       {count} aset ({pct}%)
                     </span>
                   </div>
-                  <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
                     <div className="h-full bg-slate-800" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
@@ -597,24 +597,21 @@ export function MasterDataView({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-slate-900">{title}</h1>
         <p className="mt-0.5 text-sm text-slate-500">
           Data induk untuk pengelompokan, pencarian, dan penempatan peralatan di workspace.
         </p>
       </div>
 
       {canManage && (
-        <form
-          onSubmit={handleAdd}
-          className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row"
-        >
+        <form onSubmit={handleAdd} className="flex flex-col gap-2.5 sm:flex-row">
           <input
             type="text"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={`Nama ${title.toLowerCase()} baru...`}
-            className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="flex-1 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:border-slate-400 focus:outline-none"
           />
           {mode !== 'tags' && (
             <input
@@ -622,13 +619,13 @@ export function MasterDataView({
               value={extra}
               onChange={(e) => setExtra(e.target.value)}
               placeholder={mode === 'locations' ? 'Alamat / ruangan (opsional)' : 'Deskripsi (opsional)'}
-              className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="flex-1 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:border-slate-400 focus:outline-none"
             />
           )}
           <button
             type="submit"
             disabled={busy}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white hover:bg-[#D95814]"
+            className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#EF6820] px-4 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
           >
             <Plus className="h-4 w-4" />
             <span>Tambah</span>
@@ -636,14 +633,14 @@ export function MasterDataView({
         </form>
       )}
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-x-auto border-y border-slate-200">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500">
-              <th className="px-4 py-3">Nama</th>
+            <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
+              <th className="py-3 pr-4">Nama</th>
               {mode !== 'tags' && <th className="px-4 py-3">Keterangan</th>}
               <th className="px-4 py-3">Jumlah Aset</th>
-              {canManage && <th className="px-4 py-3 text-right">Hapus</th>}
+              {canManage && <th className="py-3 pl-4 text-right">Hapus</th>}
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -655,8 +652,8 @@ export function MasterDataView({
                     ? assets.filter((a) => a.locationId === item.id).length
                     : assets.filter((a) => a.tagIds.includes(item.id)).length;
               return (
-                <tr key={item.id}>
-                  <td className="px-4 py-3 font-medium text-slate-900">{item.name}</td>
+                <tr key={item.id} className="hover:bg-slate-50/70 transition-colors">
+                  <td className="py-3 pr-4 font-medium text-slate-900">{item.name}</td>
                   {mode !== 'tags' && (
                     <td className="px-4 py-3 text-xs text-slate-500">
                       {'address' in item
@@ -668,11 +665,11 @@ export function MasterDataView({
                   )}
                   <td className="px-4 py-3 font-mono text-xs tabular-nums text-slate-600">{count}</td>
                   {canManage && (
-                    <td className="px-4 py-3 text-right">
+                    <td className="py-3 pl-4 text-right">
                       <button
                         type="button"
                         onClick={() => handleDelete(item.id)}
-                        className="rounded p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                        className="rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -752,7 +749,7 @@ export function TeamView({
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Team</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">Team</h1>
           <p className="mt-0.5 text-sm text-slate-500">
             Kelola pengguna terdaftar, undangan email, anggota tanpa akun, dan peran akses (RBAC).
           </p>
@@ -761,7 +758,7 @@ export function TeamView({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#D95814]"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#EF6820] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
           >
             <UserPlus className="h-4 w-4" />
             <span>Tambah / Undang Anggota</span>
@@ -770,26 +767,26 @@ export function TeamView({
       </div>
 
       {errorMsg && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">
+        <div className="border-y border-red-200 bg-red-50/70 px-4 py-2.5 text-sm text-red-700">
           {errorMsg}
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-x-auto border-y border-slate-200">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500">
-              <th className="px-4 py-3">Nama</th>
+            <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
+              <th className="py-3 pr-4">Nama</th>
               <th className="px-4 py-3">Tipe Akun</th>
               <th className="px-4 py-3">Email / Departemen</th>
               <th className="px-4 py-3">Peran</th>
-              {canManageTeam && <th className="px-4 py-3 text-right">Aksi</th>}
+              {canManageTeam && <th className="py-3 pl-4 text-right">Aksi</th>}
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
             {members.map((m) => (
-              <tr key={m.id}>
-                <td className="px-4 py-3 font-medium text-slate-900">{m.displayName}</td>
+              <tr key={m.id} className="hover:bg-slate-50/70 transition-colors">
+                <td className="py-3 pr-4 font-medium text-slate-900">{m.displayName}</td>
                 <td className="px-4 py-3 text-xs text-slate-600">
                   {m.memberType === 'registered'
                     ? 'Terdaftar'
@@ -805,7 +802,7 @@ export function TeamView({
                     <select
                       value={m.role}
                       onChange={(e) => handleRoleChange(m.id, e.target.value as WorkspaceRole)}
-                      className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium"
+                      className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium focus:border-slate-400 focus:outline-none"
                     >
                       <option value="administrator">Administrator</option>
                       <option value="manager">Manager</option>
@@ -813,16 +810,16 @@ export function TeamView({
                       <option value="base">Base</option>
                     </select>
                   ) : (
-                    <span className="text-xs font-semibold text-slate-800">{ROLE_LABELS[m.role]}</span>
+                    <span className="text-xs font-medium text-slate-800">{ROLE_LABELS[m.role]}</span>
                   )}
                 </td>
                 {canManageTeam && (
-                  <td className="px-4 py-3 text-right">
+                  <td className="py-3 pl-4 text-right">
                     {m.role !== 'owner' && (
                       <button
                         type="button"
                         onClick={() => handleRemoveMember(m.id)}
-                        className="rounded p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                        className="rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -836,13 +833,13 @@ export function TeamView({
       </div>
 
       {/* Role Permissions Reference */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5">
-        <h2 className="text-sm font-semibold text-slate-900 mb-3">Matriks Peran Workspace</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="pt-2">
+        <h2 className="text-sm font-semibold text-slate-900 mb-4">Matriks Peran Workspace</h2>
+        <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 border-t border-slate-200 pt-4">
           {(Object.keys(ROLE_LABELS) as WorkspaceRole[]).map((r) => (
-            <div key={r} className="rounded-lg border border-slate-100 bg-slate-50 p-3">
+            <div key={r}>
               <div className="text-xs font-semibold text-slate-900">{ROLE_LABELS[r]}</div>
-              <p className="mt-1 text-xs text-slate-600">{ROLE_DESCRIPTIONS[r]}</p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-500">{ROLE_DESCRIPTIONS[r]}</p>
             </div>
           ))}
         </div>
@@ -929,7 +926,7 @@ export function TeamView({
             <button type="button" onClick={() => setOpen(false)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm">
               Batal
             </button>
-            <button type="submit" disabled={busy} className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white">
+            <button type="submit" disabled={busy} className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white">
               Simpan Anggota
             </button>
           </div>
@@ -1042,7 +1039,7 @@ export function WorkspaceSettingsView({
 
   if (!canManage) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">
+      <div className="border-y border-slate-200 py-10 text-center text-sm text-slate-600">
         Hanya Owner atau Administrator yang dapat mengubah pengaturan workspace.
       </div>
     );
@@ -1055,21 +1052,21 @@ export function WorkspaceSettingsView({
   return (
     <div className="space-y-8 max-w-4xl">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Workspace settings</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-slate-900">Workspace settings</h1>
         <p className="mt-0.5 text-sm text-slate-500">
           Pengaturan umum, aturan persetujuan booking, kolom tambahan (custom fields), dan model aset.
         </p>
       </div>
 
       {msg && (
-        <div className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-800">
+        <div className="border-y border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm font-medium text-slate-800">
           {msg}
         </div>
       )}
 
       {/* General & Booking Rules */}
-      <form onSubmit={handleSaveGeneral} className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
-        <h2 className="text-base font-semibold text-slate-900">Umum & Aturan Booking</h2>
+      <form onSubmit={handleSaveGeneral} className="border-t border-slate-200 pt-6 space-y-4">
+        <h2 className="text-sm font-semibold text-slate-900">Umum & Aturan Booking</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="block text-xs font-medium text-slate-700">Nama Workspace</label>
@@ -1078,7 +1075,7 @@ export function WorkspaceSettingsView({
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:border-slate-400 focus:outline-none"
             />
           </div>
           <div>
@@ -1086,7 +1083,7 @@ export function WorkspaceSettingsView({
             <select
               value={defaultCurrency}
               onChange={(e) => setDefaultCurrency(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:border-slate-400 focus:outline-none"
             >
               <option value="IDR">IDR (Rupiah)</option>
               <option value="USD">USD ($)</option>
@@ -1099,12 +1096,12 @@ export function WorkspaceSettingsView({
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:border-slate-400 focus:outline-none"
             />
           </div>
         </div>
 
-        <div className="space-y-2.5 pt-2 border-t border-slate-100">
+        <div className="space-y-2.5 pt-2">
           <label className="flex items-center gap-2.5 text-sm text-slate-700">
             <input
               type="checkbox"
@@ -1129,7 +1126,7 @@ export function WorkspaceSettingsView({
         <div className="flex justify-end">
           <button
             type="submit"
-            className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white hover:bg-[#D95814]"
+            className="rounded-md bg-[#EF6820] px-4 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
           >
             Simpan Pengaturan
           </button>
@@ -1137,21 +1134,21 @@ export function WorkspaceSettingsView({
       </form>
 
       {/* Custom Fields */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
-        <h2 className="text-base font-semibold text-slate-900">Custom Fields</h2>
-        <form onSubmit={handleAddCustomField} className="grid gap-3 sm:grid-cols-4">
+      <div className="border-t border-slate-200 pt-6 space-y-4">
+        <h2 className="text-sm font-semibold text-slate-900">Custom Fields</h2>
+        <form onSubmit={handleAddCustomField} className="grid gap-2.5 sm:grid-cols-4">
           <input
             type="text"
             required
             value={cfName}
             onChange={(e) => setCfName(e.target.value)}
             placeholder="Nama kolom"
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:border-slate-400 focus:outline-none"
           />
           <select
             value={cfType}
             onChange={(e) => setCfType(e.target.value as CustomFieldType)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:border-slate-400 focus:outline-none"
           >
             <option value="text">Teks</option>
             <option value="select">Pilihan</option>
@@ -1167,11 +1164,11 @@ export function WorkspaceSettingsView({
             value={cfOptions}
             onChange={(e) => setCfOptions(e.target.value)}
             placeholder="Opsi (pisah koma)"
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm disabled:bg-slate-50"
+            className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm disabled:bg-slate-50 focus:border-slate-400 focus:outline-none"
           />
           <button
             type="submit"
-            className="rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-800"
+            className="rounded-md bg-slate-900 px-3 py-2 text-xs font-medium text-white hover:bg-slate-800"
           >
             Tambah Kolom
           </button>
@@ -1202,28 +1199,28 @@ export function WorkspaceSettingsView({
       </div>
 
       {/* Asset Models */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
-        <h2 className="text-base font-semibold text-slate-900">Asset Models (Cetakan Aset Sejenis)</h2>
-        <form onSubmit={handleAddModel} className="grid gap-3 sm:grid-cols-4">
+      <div className="border-t border-slate-200 pt-6 space-y-4">
+        <h2 className="text-sm font-semibold text-slate-900">Asset Models (Cetakan Aset Sejenis)</h2>
+        <form onSubmit={handleAddModel} className="grid gap-2.5 sm:grid-cols-4">
           <input
             type="text"
             required
             value={modelName}
             onChange={(e) => setModelName(e.target.value)}
             placeholder="Nama model"
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:border-slate-400 focus:outline-none"
           />
           <input
             type="text"
             value={modelMaker}
             onChange={(e) => setModelMaker(e.target.value)}
             placeholder="Pabrikan"
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:border-slate-400 focus:outline-none"
           />
           <select
             value={modelCat}
             onChange={(e) => setModelCat(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:border-slate-400 focus:outline-none"
           >
             <option value="">Kategori...</option>
             {categories.map((c) => (
@@ -1234,7 +1231,7 @@ export function WorkspaceSettingsView({
           </select>
           <button
             type="submit"
-            className="rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-800"
+            className="rounded-md bg-slate-900 px-3 py-2 text-xs font-medium text-white hover:bg-slate-800"
           >
             Tambah Model
           </button>
@@ -1266,8 +1263,8 @@ export function WorkspaceSettingsView({
 
       {/* Ownership Transfer (Owner Only) */}
       {isOwner && eligibleOwners.length > 0 && (
-        <div className="rounded-xl border border-red-200 bg-white p-6 space-y-3">
-          <h2 className="text-base font-semibold text-red-800">Pemindahan Kepemilikan Workspace</h2>
+        <div className="border-t border-red-200 pt-6 space-y-3">
+          <h2 className="text-sm font-semibold text-red-800">Pemindahan Kepemilikan Workspace</h2>
           <p className="text-xs text-slate-600">
             Memindahkan status Owner ke anggota terdaftar lain akan mengubah peran Anda menjadi Administrator.
           </p>
@@ -1275,7 +1272,7 @@ export function WorkspaceSettingsView({
             <select
               value={transferMemberId}
               onChange={(e) => setTransferMemberId(e.target.value)}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:border-slate-400 focus:outline-none"
             >
               <option value="">-- Pilih penerima kepemilikan --</option>
               {eligibleOwners.map((m) => (
@@ -1288,7 +1285,7 @@ export function WorkspaceSettingsView({
               type="button"
               disabled={!transferMemberId}
               onClick={handleTransferOwnership}
-              className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+              className="rounded-md bg-red-600 px-4 py-2 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-50"
             >
               Pindahkan Kepemilikan
             </button>

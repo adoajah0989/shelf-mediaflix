@@ -70,13 +70,21 @@ export default function App() {
     return () => unsub();
   }, []);
 
+  const readJsonSafe = async (res: Response) => {
+    const contentType = res.headers.get('content-type') || '';
+    if (contentType.includes('application/json')) {
+      return res.json();
+    }
+    return {};
+  };
+
   const loadMe = useCallback(async () => {
     if (!fbUser) return;
     setLoadingData(true);
     setApiError('');
     try {
       const res = await authFetch('/api/me');
-      const json = await res.json();
+      const json = await readJsonSafe(res);
       if (!res.ok) {
         setApiError(json.error || 'Gagal memuat akun.');
         return;
@@ -106,7 +114,7 @@ export default function App() {
     setApiError('');
     try {
       const res = await authFetch(`/api/workspaces/${wid}/bootstrap`);
-      const json = await res.json();
+      const json = await readJsonSafe(res);
       if (!res.ok) {
         setApiError(json.error || 'Gagal memuat data workspace.');
         return;
@@ -188,7 +196,7 @@ export default function App() {
 
   if (!authReady) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-sm font-medium text-slate-500">Memuat Shelf...</div>
       </div>
     );
@@ -200,7 +208,7 @@ export default function App() {
 
   if (!profile && loadingData) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-sm font-medium text-slate-500">Menyiapkan akun Anda...</div>
       </div>
     );
@@ -221,14 +229,14 @@ export default function App() {
 
   if (!bootstrap || !profile || !activeWorkspaceId) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center gap-3 px-6 text-center">
+      <div className="min-h-screen bg-white flex flex-col items-center justify-center gap-3 px-6 text-center">
         {apiError ? (
           <>
             <p className="text-sm font-medium text-red-600">{apiError}</p>
             <button
               type="button"
-              onClick={loadMe}
-              className="rounded-lg bg-[#EF6820] px-4 py-2 text-xs font-semibold text-white"
+              onClick={() => (profile && activeWorkspaceId ? loadWorkspaceData(activeWorkspaceId) : loadMe())}
+              className="rounded-md bg-[#EF6820] px-4 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
             >
               Coba Lagi
             </button>
@@ -300,7 +308,7 @@ export default function App() {
         setSection('assets');
         setOpenAssetCreate(true);
       }}
-      className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#D95814] whitespace-nowrap"
+      className="inline-flex items-center gap-1.5 rounded-md bg-[#EF6820] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#D95814] whitespace-nowrap"
     >
       <Plus className="h-3.5 w-3.5" />
       <span>Tambah Aset</span>
@@ -324,7 +332,7 @@ export default function App() {
       topAction={topAction}
     >
       {apiError && (
-        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">
+        <div className="mb-4 border-y border-red-200 bg-red-50/70 px-4 py-2.5 text-sm text-red-700">
           {apiError}
         </div>
       )}

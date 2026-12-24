@@ -1,75 +1,56 @@
-import { and, eq } from 'drizzle-orm';
-import { db } from '../db/index.ts';
+import type { Response } from 'express';
+import { and, eq, sql } from 'drizzle-orm';
+import { db, isTransientDbError } from '../db/index.ts';
 import { activityLogs, users, workspaceMembers, workspaces } from '../db/schema.ts';
 import { canPerform, type PermissionAction, type WorkspaceRole } from '../shared/types.ts';
 
-export async function getOrCreateUser(uid: string, email: string, name?: string, avatarUrl?: string) {
+export async function getOrCreateUser(
+  uid: string,
+  email: string,
+  name?: string,
+  avatarUrl?: string,
+  syncInvites = false,
+) {
   try {
-    const cleanName = name?.trim() || email.split('@')[0] || 'Pengguna';
-    const [existing] = await db.select().from(users).where(eq(users.uid, uid)).limit(1);
+    const normalizedEmail = email.trim().toLowerCase();
+    const cleanName = name?.trim() || normalizedEmail.split('@')[0] || 'Pengguna';
+    const cleanAvatar = avatarUrl?.trim() || '';
 
-    if (existing) {
-      const [updated] = await db
-        .update(users)
-        .set({
-          email,
-          name: existing.name || cleanName,
-          avatarUrl: avatarUrl || existing.avatarUrl,
-        })
-        .where(eq(users.id, existing.id))
-        .returning();
-
-      // Link any pending email invitations in workspace_members
-      if (email) {
-        await db
-          .update(workspaceMembers)
-          .set({
-            userId: updated.id,
-            memberType: 'registered',
-            displayName: updated.name || cleanName,
-          })
-          .where(
-            and(
-              eq(workspaceMembers.email, email.toLowerCase()),
-              eq(workspaceMembers.memberType, 'invited'),
-            ),
-          );
-      }
-
-      return updated;
-    }
-
-    const [created] = await db
+    const [userRow] = await db
       .insert(users)
       .values({
         uid,
-        email: email.toLowerCase(),
+        email: normalizedEmail,
         name: cleanName,
-        avatarUrl: avatarUrl || '',
+        avatarUrl: cleanAvatar,
       })
       .onConflictDoUpdate({
         target: users.uid,
-        set: { email: email.toLowerCase() },
+        set: {
+          email: normalizedEmail || sql`${users.email}`,
+          name: sql`COALESCE(NULLIF(${users.name}, ''), ${cleanName})`,
+          avatarUrl: cleanAvatar ? cleanAvatar : sql`${users.avatarUrl}`,
+        },
       })
       .returning();
 
-    if (email) {
+    if (syncInvites && normalizedEmail) {
       await db
         .update(workspaceMembers)
         .set({
-          userId: created.id,
+          userId: userRow.id,
           memberType: 'registered',
-          displayName: created.name || cleanName,
+          displayName: userRow.name || cleanName,
         })
         .where(
           and(
-            eq(workspaceMembers.email, email.toLowerCase()),
+            eq(workspaceMembers.email, normalizedEmail),
             eq(workspaceMembers.memberType, 'invited'),
           ),
         );
     }
 
-    return created;
+    return userRow;
   } catch (error) {
     console.error('Database user upsert failed:', error);
     throw new Error('Gagal memproses akun pengguna.', { cause: error });
@@ -77,32 +58,45 @@ export async function getOrCreateUser(uid: string, email: string, name?: string,
 }
 
 export async function getWorkspaceContext(workspaceId: number, userId: number) {
-  const [workspace] = await db
-    .select()
-    .from(workspaces)
-    .where(eq(workspaces.id, workspaceId))
-    .limit(1);
+  try {
+    const [workspace] = await db
+      .select()
+      .from(workspaces)
+      .where(eq(workspaces.id, workspaceId))
+      .limit(1);
 
-  if (!workspace) {
-    return null;
+    if (!workspace) {
+      return null;
+    }
+
+    const [member] = await db
+      .select()
+      .from(workspaceMembers)
+      .where(
+        and(
+          eq(workspaceMembers.workspaceId, workspaceId),
+          eq(workspaceMembers.userId, userId),
+        ),
+      )
+      .limit(1);
+
+    if (!member) {
+      return null;
+    }
+
+    return { workspace, member };
+  } catch (error) {
+    console.error('Database workspace context lookup failed:', error);
+    throw new Error('Gagal memuat konteks workspace.', { cause: error });
   }
+}
 
-  const [member] = await db
-    .select()
-    .from(workspaceMembers)
-    .where(
-      and(
-        eq(workspaceMembers.workspaceId, workspaceId),
-        eq(workspaceMembers.userId, userId),
-      ),
-    )
-    .limit(1);
-
-  if (!member) {
-    return null;
+export function sendRouteError(res: Response, error: unknown, fallbackMessage: string): void {
+  if (isTransientDbError(error)) {
+    res.status(503).json({ error: 'Koneksi database sedang disiapkan, silakan coba beberapa saat lagi.' });
+    return;
   }
-
-  return { workspace, member };
+  res.status(500).json({ error: fallbackMessage });
 }
 
 export function assertPermission(

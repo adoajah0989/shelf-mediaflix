@@ -130,7 +130,7 @@ export function KitsView({
             </button>
             <div>
               <div className="flex items-center gap-2.5">
-                <h1 className="text-xl font-bold text-slate-900">{activeKit.name}</h1>
+                <h1 className="text-lg font-semibold text-slate-900">{activeKit.name}</h1>
                 <StatusBadge status={activeKit.status} />
               </div>
               <div className="mt-0.5 text-xs text-slate-500">
@@ -152,7 +152,7 @@ export function KitsView({
               <button
                 type="button"
                 onClick={() => setCustodyOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#D95814]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
               >
                 <UserCheck className="h-4 w-4" />
                 <span>Serahkan Kit</span>
@@ -163,7 +163,7 @@ export function KitsView({
                 type="button"
                 disabled={busy}
                 onClick={() => handleKitCustody('release')}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-medium text-white"
               >
                 <UserMinus className="h-4 w-4" />
                 <span>Lepaskan Custody</span>
@@ -190,17 +190,17 @@ export function KitsView({
           </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-8 rounded-xl border border-slate-200 bg-white">
-            <div className="border-b border-slate-200 px-5 py-3.5">
-              <h2 className="text-sm font-semibold text-slate-900">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <div className="border-b border-slate-200 pb-2.5">
+              <h2 className="text-sm font-medium text-slate-900">
                 Isi Paket Kit ({activeKit.items.length} item)
               </h2>
               {activeKit.description && (
                 <p className="mt-1 text-xs text-slate-500">{activeKit.description}</p>
               )}
             </div>
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-slate-100 border-b border-slate-200">
               {activeKit.items.map((ki) => {
                 const asset = assets.find((a) => a.id === ki.assetId);
                 if (!asset) return null;
@@ -209,16 +209,14 @@ export function KitsView({
                     key={ki.id}
                     type="button"
                     onClick={() => onSelectAsset(asset.id)}
-                    className="flex w-full items-center justify-between px-5 py-3.5 text-left hover:bg-slate-50"
+                    className="flex w-full items-center justify-between py-3 px-1 text-left hover:bg-slate-50/70 transition-colors"
                   >
                     <div>
                       <div className="text-sm font-medium text-slate-900">{asset.name}</div>
                       <div className="text-xs font-mono text-slate-500">{asset.assetTag}</div>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs font-medium text-slate-600 tabular-nums">
-                        {ki.quantity} unit
-                      </span>
+                    <div className="flex items-center gap-4">
+                      <span className="text-xs text-slate-500 tabular-nums">{ki.quantity} unit</span>
                       <StatusBadge status={asset.status} />
                     </div>
                   </button>
@@ -227,9 +225,9 @@ export function KitsView({
             </div>
           </div>
 
-          <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-white p-6 flex flex-col items-center text-center">
+          <div className="lg:col-span-4 lg:border-l lg:border-slate-200 lg:pl-8 flex flex-col items-center text-center">
             <QrCodeGraphic value={`shelf://tag/${activeKit.kitTag}`} size={140} />
-            <div className="mt-3 font-mono text-sm font-bold text-slate-900">{activeKit.kitTag}</div>
+            <div className="mt-3 font-mono text-sm font-medium text-slate-900">{activeKit.kitTag}</div>
             <p className="mt-1 text-xs text-slate-500">Kode QR paket kit untuk serah terima cepat.</p>
           </div>
         </div>
@@ -273,7 +271,7 @@ export function KitsView({
                 type="button"
                 disabled={busy}
                 onClick={() => handleKitCustody('assign')}
-                className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white"
+                className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white"
               >
                 Konfirmasi Serah Terima
               </button>
@@ -288,7 +286,7 @@ export function KitsView({
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Kits</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">Kits</h1>
           <p className="mt-0.5 text-sm text-slate-500">
             Kumpulan aset yang dikelompokkan dan dipinjamkan sebagai satu paket.
           </p>
@@ -297,7 +295,7 @@ export function KitsView({
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#D95814]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
           >
             <Plus className="h-4 w-4" />
             <span>Buat Kit Baru</span>
@@ -313,39 +311,53 @@ export function KitsView({
           onAction={canCreate ? () => setCreateOpen(true) : undefined}
         />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {kits.map((kit) => {
-            const loc = locations.find((l) => l.id === kit.locationId);
-            const holder = members.find((m) => m.id === kit.custodyMemberId);
-            return (
-              <button
-                key={kit.id}
-                type="button"
-                onClick={() => onSelectKit(kit.id)}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 text-left hover:border-slate-300 transition-colors"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
-                      <Layers className="h-3.5 w-3.5 text-[#EF6820]" />
-                      <span>{kit.kitTag}</span>
-                    </div>
-                    <StatusBadge status={kit.status} />
-                  </div>
-                  <h2 className="mt-2.5 text-base font-semibold text-slate-900">{kit.name}</h2>
-                  {kit.description && (
-                    <p className="mt-1 line-clamp-2 text-xs text-slate-500">{kit.description}</p>
-                  )}
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 tabular-nums">
-                  <span>{kit.items.length} aset</span>
-                  <span className="mx-1.5">·</span>
-                  <span>{holder ? `Pemegang: ${holder.displayName}` : loc?.name ?? 'Tersedia'}</span>
-                </div>
-              </button>
-            );
-          })}
+        <div className="overflow-x-auto border-y border-slate-200">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
+                <th className="py-3 pr-4">Nama Paket Kit</th>
+                <th className="px-4 py-3">Kode QR</th>
+                <th className="px-4 py-3">Isi Paket</th>
+                <th className="px-4 py-3">Lokasi / Pemegang</th>
+                <th className="py-3 pl-4">Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {kits.map((kit) => {
+                const loc = locations.find((l) => l.id === kit.locationId);
+                const holder = members.find((m) => m.id === kit.custodyMemberId);
+                return (
+                  <tr
+                    key={kit.id}
+                    onClick={() => onSelectKit(kit.id)}
+                    className="cursor-pointer hover:bg-slate-50/80 transition-colors"
+                  >
+                    <td className="py-3 pr-4">
+                      <div className="flex items-center gap-2 font-medium text-slate-900">
+                        <Layers className="h-3.5 w-3.5 text-[#EF6820] shrink-0" />
+                        <span>{kit.name}</span>
+                      </div>
+                      {kit.description && (
+                        <div className="mt-0.5 line-clamp-1 text-xs text-slate-500">{kit.description}</div>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 font-mono text-xs text-slate-700 whitespace-nowrap">
+                      {kit.kitTag}
+                    </td>
+                    <td className="px-4 py-3 text-xs text-slate-600 tabular-nums whitespace-nowrap">
+                      {kit.items.length} aset
+                    </td>
+                    <td className="px-4 py-3 text-xs text-slate-600">
+                      {holder ? `Pemegang: ${holder.displayName}` : loc?.name ?? 'Tersedia'}
+                    </td>
+                    <td className="py-3 pl-4">
+                      <StatusBadge status={kit.status} />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       )}
 
@@ -443,7 +455,7 @@ export function KitsView({
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-semibold text-white"
+              className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white"
             >
               Simpan Kit
             </button>

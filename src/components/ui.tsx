@@ -37,117 +37,117 @@ const STATUS_META: Record<
 > = {
   available: {
     label: 'Available',
-    classes: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    classes: 'text-emerald-700',
     icon: CheckCircle2,
   },
   in_custody: {
     label: 'In custody',
-    classes: 'bg-amber-50 text-amber-800 border-amber-200',
+    classes: 'text-amber-700',
     icon: UserCheck,
   },
   maintenance: {
     label: 'Perawatan',
-    classes: 'bg-slate-100 text-slate-700 border-slate-300',
+    classes: 'text-slate-600',
     icon: Wrench,
   },
   retired: {
     label: 'Dihentikan',
-    classes: 'bg-slate-100 text-slate-500 border-slate-200',
+    classes: 'text-slate-400',
     icon: PauseCircle,
   },
   draft: {
     label: 'Draft',
-    classes: 'bg-slate-100 text-slate-700 border-slate-200',
+    classes: 'text-slate-500',
     icon: Clock,
   },
   reserved: {
     label: 'Reserved',
-    classes: 'bg-sky-50 text-sky-800 border-sky-200',
+    classes: 'text-sky-700',
     icon: CheckCircle2,
   },
   ongoing: {
     label: 'Ongoing',
-    classes: 'bg-orange-50 text-[#C24E12] border-orange-200',
+    classes: 'text-[#C24E12]',
     icon: Clock,
   },
   overdue: {
     label: 'Overdue',
-    classes: 'bg-red-50 text-red-800 border-red-200',
+    classes: 'text-red-700',
     icon: AlertCircle,
   },
   complete: {
     label: 'Complete',
-    classes: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    classes: 'text-emerald-700',
     icon: CheckCircle2,
   },
   completed: {
     label: 'Completed',
-    classes: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    classes: 'text-emerald-700',
     icon: CheckCircle2,
   },
   archived: {
     label: 'Archived',
-    classes: 'bg-slate-100 text-slate-600 border-slate-200',
+    classes: 'text-slate-500',
     icon: PauseCircle,
   },
   cancelled: {
     label: 'Cancelled',
-    classes: 'bg-slate-100 text-slate-500 border-slate-200',
+    classes: 'text-slate-400',
     icon: XCircle,
   },
   pending: {
     label: 'Pending',
-    classes: 'bg-amber-50 text-amber-800 border-amber-200',
+    classes: 'text-amber-700',
     icon: Clock,
   },
   active: {
     label: 'Active',
-    classes: 'bg-orange-50 text-[#C24E12] border-orange-200',
+    classes: 'text-[#C24E12]',
     icon: Clock,
   },
   found: {
     label: 'Found',
-    classes: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    classes: 'text-emerald-700',
     icon: CheckCircle2,
   },
   missing: {
     label: 'Missing',
-    classes: 'bg-red-50 text-red-800 border-red-200',
+    classes: 'text-red-700',
     icon: XCircle,
   },
   unexpected: {
     label: 'Unexpected',
-    classes: 'bg-violet-50 text-violet-800 border-violet-200',
+    classes: 'text-violet-700',
     icon: ShieldAlert,
   },
   open: {
     label: 'Open',
-    classes: 'bg-amber-50 text-amber-800 border-amber-200',
+    classes: 'text-amber-700',
     icon: AlertCircle,
   },
   in_progress: {
     label: 'Diproses',
-    classes: 'bg-sky-50 text-sky-800 border-sky-200',
+    classes: 'text-sky-700',
     icon: Clock,
   },
   resolved: {
     label: 'Selesai',
-    classes: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    classes: 'text-emerald-700',
     icon: CheckCircle2,
   },
   dismissed: {
     label: 'Diabaikan',
-    classes: 'bg-slate-100 text-slate-600 border-slate-200',
+    classes: 'text-slate-500',
     icon: XCircle,
   },
   approved: {
     label: 'Disetujui',
-    classes: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    classes: 'text-emerald-700',
     icon: CheckCircle2,
   },
   rejected: {
     label: 'Ditolak',
-    classes: 'bg-red-50 text-red-800 border-red-200',
+    classes: 'text-red-700',
     icon: XCircle,
   },
 };
@@ -155,13 +155,13 @@ const STATUS_META: Record<
 export function StatusBadge({ status, label }: { status: string; label?: string }) {
   const meta = STATUS_META[status] ?? {
     label: status,
-    classes: 'bg-slate-100 text-slate-700 border-slate-200',
+    classes: 'text-slate-600',
     icon: Clock,
   };
   const Icon = meta.icon;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap ${meta.classes}`}
+      className={`inline-flex items-center gap-1.5 text-xs font-medium whitespace-nowrap ${meta.classes}`}
     >
       <Icon className="h-3.5 w-3.5 shrink-0" />
       <span>{label ?? meta.label}</span>
@@ -197,23 +197,23 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4"
       role="dialog"
       aria-modal="true"
     >
       <div
-        className={`w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg`}
+        className={`w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-xl`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200/80 px-6 py-4">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">{title}</h2>
-            {subtitle && <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>}
+            <h2 className="text-base font-medium text-slate-900">{title}</h2>
+            {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup dialog"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -236,14 +236,14 @@ export function EmptyState({
   onAction?: () => void;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
-      <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-      <p className="mt-1.5 max-w-md text-sm text-slate-500">{description}</p>
+    <div className="flex flex-col items-center justify-center border-y border-slate-200/80 py-14 px-6 text-center">
+      <h3 className="text-sm font-medium text-slate-900">{title}</h3>
+      <p className="mt-1 max-w-md text-xs text-slate-500 leading-relaxed">{description}</p>
       {actionLabel && onAction && (
         <button
           type="button"
           onClick={onAction}
-          className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white hover:bg-[#D95814] transition-colors"
+          className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#EF6820] px-4 py-2 text-xs font-medium text-white hover:bg-[#D95814] transition-colors"
         >
           {actionLabel}
         </button>

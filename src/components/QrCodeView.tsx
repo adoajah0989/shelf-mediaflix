@@ -65,9 +65,9 @@ export function PrintableQrLabel({
         <QrCodeGraphic value={`shelf://tag/${code}`} size={112} />
         <div className="min-w-0 flex-1">
           <div className="text-xs font-medium text-slate-500">{workspaceName}</div>
-          <div className="mt-0.5 truncate text-base font-bold text-slate-900">{title}</div>
+          <div className="mt-0.5 truncate text-base font-semibold text-slate-900">{title}</div>
           {subtitle && <div className="mt-0.5 truncate text-xs text-slate-600">{subtitle}</div>}
-          <div className="mt-2 font-mono text-sm font-semibold tracking-wide text-[#EF6820]">
+          <div className="mt-2 font-mono text-xs font-medium tracking-wide text-[#EF6820]">
             {code}
           </div>
         </div>

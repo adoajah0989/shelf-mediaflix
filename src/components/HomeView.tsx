@@ -48,53 +48,47 @@ export function HomeView({
       {/* Header summary */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">{workspace.name}</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">{workspace.name}</h1>
           <p className="mt-1 text-sm text-slate-500">
             {workspace.description || 'Ringkasan inventaris, pemegang barang, jadwal booking, dan status audit.'}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenNewBooking}
+            className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap"
+          >
+            <CalendarDays className="h-3.5 w-3.5 text-slate-500" />
+            <span>Buat Booking</span>
+          </button>
           {canCreateAsset && (
             <button
               type="button"
               onClick={onOpenNewAsset}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-sm font-medium text-white hover:bg-[#D95814] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#EF6820] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#D95814] transition-colors whitespace-nowrap"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-3.5 w-3.5" />
               <span>Tambah Aset</span>
             </button>
           )}
-          <button
-            type="button"
-            onClick={onOpenNewBooking}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap"
-          >
-            <CalendarDays className="h-4 w-4 text-slate-500" />
-            <span>Buat Booking</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('scanner')}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap"
-          >
-            <QrCode className="h-4 w-4 text-[#EF6820]" />
-            <span>Pindai QR</span>
-          </button>
         </div>
       </div>
 
-      {/* 4-column metric strip */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Unified hairline 4-column metric strip */}
+      <div className="grid grid-cols-1 border-y border-slate-200 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
         <button
           type="button"
           onClick={() => onNavigate('assets')}
-          className="text-left rounded-xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors"
+          className="text-left py-4 sm:px-5 first:sm:pl-0 last:sm:pr-0 hover:bg-slate-50/70 transition-colors"
         >
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+          <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Total Inventaris</span>
-            <Package className="h-4 w-4 text-slate-400" />
+            <Package className="h-3.5 w-3.5 text-slate-400" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">{assets.length}</div>
+          <div className="mt-1.5 text-2xl font-medium tracking-tight text-slate-900 tabular-nums">
+            {assets.length}
+          </div>
           <div className="mt-1 text-xs text-slate-500 tabular-nums">
             {totalUnits} total unit · {locations.length} lokasi
           </div>
@@ -103,13 +97,13 @@ export function HomeView({
         <button
           type="button"
           onClick={() => onNavigate('assets')}
-          className="text-left rounded-xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors"
+          className="text-left py-4 sm:px-5 hover:bg-slate-50/70 transition-colors"
         >
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+          <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Dalam Custody</span>
-            <UserCheck className="h-4 w-4 text-amber-600" />
+            <UserCheck className="h-3.5 w-3.5 text-amber-600" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">
+          <div className="mt-1.5 text-2xl font-medium tracking-tight text-slate-900 tabular-nums">
             {inCustodyAssets.length}
           </div>
           <div className="mt-1 text-xs text-slate-500">
@@ -122,13 +116,13 @@ export function HomeView({
         <button
           type="button"
           onClick={() => onNavigate('bookings')}
-          className="text-left rounded-xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors"
+          className="text-left py-4 sm:px-5 hover:bg-slate-50/70 transition-colors"
         >
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+          <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Booking Aktif</span>
-            <CalendarDays className="h-4 w-4 text-[#EF6820]" />
+            <CalendarDays className="h-3.5 w-3.5 text-[#EF6820]" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">
+          <div className="mt-1.5 text-2xl font-medium tracking-tight text-slate-900 tabular-nums">
             {activeBookings.length}
           </div>
           <div className="mt-1 text-xs text-slate-500 tabular-nums">
@@ -143,13 +137,13 @@ export function HomeView({
         <button
           type="button"
           onClick={() => onNavigate(activeAudits.length > 0 ? 'audits' : 'issues')}
-          className="text-left rounded-xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors"
+          className="text-left py-4 sm:px-5 last:sm:pr-0 hover:bg-slate-50/70 transition-colors"
         >
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+          <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Audit & Tindak Lanjut</span>
-            <ClipboardCheck className="h-4 w-4 text-slate-400" />
+            <ClipboardCheck className="h-3.5 w-3.5 text-slate-400" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">
+          <div className="mt-1.5 text-2xl font-medium tracking-tight text-slate-900 tabular-nums">
             {activeAudits.length}
           </div>
           <div className="mt-1 text-xs text-slate-500 tabular-nums">
@@ -158,24 +152,24 @@ export function HomeView({
         </button>
       </div>
 
-      {/* Main 2-column operational panels */}
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-7 space-y-6">
-          {/* Active Custody & Upcoming/Ongoing Bookings */}
-          <section className="rounded-xl border border-slate-200 bg-white">
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
-              <h2 className="text-sm font-semibold text-slate-900">Booking Berjalan & Mendatang</h2>
+      {/* Main 2-column open sections */}
+      <div className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-7 space-y-8">
+          {/* Active & Upcoming Bookings */}
+          <section>
+            <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+              <h2 className="text-sm font-medium text-slate-900">Booking Berjalan & Mendatang</h2>
               <button
                 type="button"
                 onClick={() => onNavigate('bookings')}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#EF6820] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#EF6820] hover:underline whitespace-nowrap"
               >
                 <span>Lihat semua</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
             {activeBookings.length === 0 ? (
-              <div className="px-5 py-8 text-center text-sm text-slate-500">
+              <div className="py-8 text-center text-xs text-slate-500 border-b border-slate-100">
                 Belum ada booking aktif atau terjadwal.
               </div>
             ) : (
@@ -187,7 +181,7 @@ export function HomeView({
                       key={b.id}
                       type="button"
                       onClick={() => onSelectBooking(b.id)}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left hover:bg-slate-50 transition-colors"
+                      className="flex w-full items-center justify-between gap-4 py-3 px-1.5 text-left hover:bg-slate-50/80 transition-colors"
                     >
                       <div className="min-w-0">
                         <div className="truncate text-sm font-medium text-slate-900">{b.title}</div>
@@ -205,20 +199,20 @@ export function HomeView({
           </section>
 
           {/* Items Currently in Custody */}
-          <section className="rounded-xl border border-slate-200 bg-white">
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
-              <h2 className="text-sm font-semibold text-slate-900">Barang Sedang Dipegang (Custody)</h2>
+          <section>
+            <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+              <h2 className="text-sm font-medium text-slate-900">Barang Sedang Dipegang (Custody)</h2>
               <button
                 type="button"
                 onClick={() => onNavigate('assets')}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#EF6820] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#EF6820] hover:underline whitespace-nowrap"
               >
                 <span>Katalog aset</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
             {inCustodyAssets.length === 0 ? (
-              <div className="px-5 py-8 text-center text-sm text-slate-500">
+              <div className="py-8 text-center text-xs text-slate-500 border-b border-slate-100">
                 Tidak ada barang yang sedang berada di luar gudang.
               </div>
             ) : (
@@ -230,7 +224,7 @@ export function HomeView({
                       key={asset.id}
                       type="button"
                       onClick={() => onSelectAsset(asset.id)}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left hover:bg-slate-50 transition-colors"
+                      className="flex w-full items-center justify-between gap-4 py-3 px-1.5 text-left hover:bg-slate-50/80 transition-colors"
                     >
                       <div className="min-w-0">
                         <div className="truncate text-sm font-medium text-slate-900">{asset.name}</div>
@@ -250,21 +244,21 @@ export function HomeView({
           </section>
         </div>
 
-        {/* Recent Activity Feed (F8) */}
-        <div className="lg:col-span-5">
-          <section className="rounded-xl border border-slate-200 bg-white">
-            <div className="border-b border-slate-200 px-5 py-3.5">
-              <h2 className="text-sm font-semibold text-slate-900">Aktivitas Terbaru</h2>
+        {/* Recent Activity Feed */}
+        <div className="lg:col-span-5 lg:border-l lg:border-slate-200 lg:pl-8">
+          <section>
+            <div className="border-b border-slate-200 pb-2.5">
+              <h2 className="text-sm font-medium text-slate-900">Aktivitas Terbaru</h2>
             </div>
             {activityLogs.length === 0 ? (
-              <div className="px-5 py-8 text-center text-sm text-slate-500">
+              <div className="py-8 text-center text-xs text-slate-500">
                 Belum ada catatan aktivitas.
               </div>
             ) : (
-              <div className="divide-y divide-slate-100 max-h-[480px] overflow-y-auto">
+              <div className="divide-y divide-slate-100 max-h-[500px] overflow-y-auto">
                 {activityLogs.slice(0, 15).map((log) => (
-                  <div key={log.id} className="px-5 py-3">
-                    <p className="text-sm text-slate-800">{log.summary}</p>
+                  <div key={log.id} className="py-3">
+                    <p className="text-[13px] leading-snug text-slate-800">{log.summary}</p>
                     <div className="mt-1 text-xs text-slate-400 tabular-nums">
                       {log.actorName} · {formatDateTimeId(log.createdAt)}
                     </div>
