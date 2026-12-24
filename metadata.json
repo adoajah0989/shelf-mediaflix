@@ -1,0 +1,10 @@
+{
+  "name": "Shelf",
+  "description": "Aplikasi pelacakan aset, manajemen kit, serah terima custody, peminjaman terjadwal (booking), dan audit fisik berbasis QR.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
