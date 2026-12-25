@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { ArrowRight, Boxes, CalendarCheck2, Check, LogOut, QrCode, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CalendarCheck2, Check, LogOut, QrCode, ShieldCheck } from 'lucide-react';
 import { signInWithGoogle, logOut, authFetch } from '../lib/firebase';
 import type { UserProfile, WorkspaceSummary } from '../shared/types';
+import { BrandMark } from './ui';
 
 export function SignInScreen() {
   const [loading, setLoading] = useState(false);
@@ -19,49 +20,53 @@ export function SignInScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-center px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-5xl grid gap-8 lg:grid-cols-12 lg:items-center">
+    <div className="relative min-h-screen overflow-hidden bg-slate-950 flex flex-col justify-center px-4 py-10 sm:px-6 lg:px-8">
+      <div aria-hidden className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-brand-500/25 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl" />
+      <div className="relative mx-auto w-full max-w-5xl grid gap-8 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7 space-y-6">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EF6820] text-white shadow-xs">
-              <Boxes className="h-4 w-4" />
-            </div>
-            <span className="text-lg font-semibold tracking-tight text-slate-900">Shelf</span>
-          </div>
+          <BrandMark tone="onDark" />
 
-          <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight [text-wrap:balance]">
-            Pelacakan aset dan peminjaman peralatan dalam satu ruang kerja.
+          <h1 className="text-3xl sm:text-[44px] font-semibold tracking-tight text-white leading-[1.12] [text-wrap:balance]">
+            Pelacakan aset dan peminjaman peralatan dalam{' '}
+            <span className="text-brand-400">satu ruang kerja</span>.
           </h1>
-          <p className="max-w-xl text-sm sm:text-[15px] leading-relaxed text-slate-500">
+          <p className="max-w-xl text-sm sm:text-[15px] leading-relaxed text-slate-400">
             Kelola barang apa yang dimiliki tim, di mana lokasinya, siapa yang sedang memegang,
             dan kapan peralatan dijadwalkan untuk dipakai — optimal di ponsel maupun desktop.
           </p>
 
           <div className="grid gap-4 sm:grid-cols-3 pt-2">
-            <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <QrCode className="h-4 w-4 text-[#EF6820] shrink-0" />
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+              <div className="flex items-center gap-2.5 text-sm font-semibold text-white">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300 ring-1 ring-white/10">
+                  <QrCode className="h-4 w-4" />
+                </span>
                 <span>Label QR & Audit</span>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+              <p className="mt-2 text-xs leading-relaxed text-slate-400">
                 Pindai label dari kamera untuk cek lokasi, custody, dan pemeriksaan fisik.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <CalendarCheck2 className="h-4 w-4 text-[#EF6820] shrink-0" />
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+              <div className="flex items-center gap-2.5 text-sm font-semibold text-white">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300 ring-1 ring-white/10">
+                  <CalendarCheck2 className="h-4 w-4" />
+                </span>
                 <span>Booking Terjadwal</span>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+              <p className="mt-2 text-xs leading-relaxed text-slate-400">
                 Cegah bentrok jadwal otomatis dan dukung check-in bertahap.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <ShieldCheck className="h-4 w-4 text-[#EF6820] shrink-0" />
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+              <div className="flex items-center gap-2.5 text-sm font-semibold text-white">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300 ring-1 ring-white/10">
+                  <ShieldCheck className="h-4 w-4" />
+                </span>
                 <span>Peran & Akses</span>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+              <p className="mt-2 text-xs leading-relaxed text-slate-400">
                 Kontrol akses server untuk Owner, Admin, Manager, Self service, dan Base.
               </p>
             </div>
@@ -69,8 +74,8 @@ export function SignInScreen() {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm">
-            <h2 className="text-lg font-semibold text-slate-900">Masuk ke Workspace</h2>
+          <div className="rounded-3xl border border-white/60 bg-white p-6 sm:p-8 shadow-2xl ring-1 ring-black/5">
+            <h2 className="text-lg font-semibold tracking-tight text-slate-900">Masuk ke Workspace</h2>
             <p className="mt-1 text-sm text-slate-500">
               Gunakan akun Google Anda untuk mengakses atau membuat workspace tim.
             </p>
@@ -85,7 +90,7 @@ export function SignInScreen() {
               type="button"
               disabled={loading}
               onClick={handleLogin}
-              className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#EF6820] px-4 py-3 text-sm font-medium text-white shadow-xs hover:bg-[#D95814] active:scale-[0.99] disabled:opacity-60 transition-all"
+              className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-b from-brand-500 to-brand-600 px-4 py-3 text-sm font-semibold text-white shadow-brand hover:brightness-105 active:scale-[0.99] disabled:opacity-60 transition-all"
             >
               <span>{loading ? 'Menghubungkan...' : 'Masuk dengan Google'}</span>
               <ArrowRight className="h-4 w-4" />
@@ -138,15 +143,10 @@ export function WorkspaceOnboarding({
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center px-4 py-10 sm:px-6">
-      <div className="w-full max-w-lg rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm">
+    <div className="min-h-screen flex items-center justify-center px-4 py-10 sm:px-6">
+      <div className="w-full max-w-lg rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-elevated ring-1 ring-slate-900/5">
         <div className="flex items-center justify-between pb-5 border-b border-slate-200/80">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EF6820] text-white">
-              <Boxes className="h-4 w-4" />
-            </div>
-            <span className="text-base font-semibold text-slate-900">Shelf</span>
-          </div>
+          <BrandMark />
           <button
             type="button"
             onClick={() => logOut()}
@@ -157,7 +157,7 @@ export function WorkspaceOnboarding({
           </button>
         </div>
 
-        <h1 className="mt-6 text-xl font-semibold text-slate-900">Buat Workspace Pertama</h1>
+        <h1 className="mt-6 text-xl font-semibold tracking-tight text-slate-900">Buat Workspace Pertama</h1>
         <p className="mt-1 text-sm text-slate-500">
           Masuk sebagai <span className="font-medium text-slate-700">{user.email}</span>. Data aset,
           kit, anggota tim, dan booking terpisah per workspace.
@@ -172,7 +172,7 @@ export function WorkspaceOnboarding({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Contoh: Studio Media Jakarta"
-              className="mt-1.5 w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#EF6820] focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15 transition-shadow"
             />
           </div>
 
@@ -182,20 +182,20 @@ export function WorkspaceOnboarding({
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#EF6820] focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15 transition-shadow"
             />
           </div>
 
-          <label className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 cursor-pointer hover:bg-slate-50 transition-colors">
+          <label className={`flex items-start gap-3 rounded-xl border p-3.5 cursor-pointer transition-all ${withSampleData ? 'border-brand-300 bg-brand-50' : 'border-slate-200 bg-slate-50/70 hover:bg-slate-50'}`}>
             <input
               type="checkbox"
               checked={withSampleData}
               onChange={(e) => setWithSampleData(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#EF6820] focus:ring-[#EF6820]"
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
             />
             <div className="text-sm">
               <div className="font-medium text-slate-900 flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-[#EF6820]" />
+                <Check className="h-3.5 w-3.5 text-brand-600" />
                 <span>Isi contoh peralatan & alur siap pakai</span>
               </div>
               <p className="mt-0.5 text-xs text-slate-500">
@@ -214,7 +214,7 @@ export function WorkspaceOnboarding({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-[#EF6820] px-4 py-3 text-sm font-medium text-white shadow-xs hover:bg-[#D95814] active:scale-[0.99] disabled:opacity-60 transition-all"
+            className="w-full rounded-xl bg-gradient-to-b from-brand-500 to-brand-600 px-4 py-3 text-sm font-semibold text-white shadow-brand hover:brightness-105 active:scale-[0.99] disabled:opacity-60 transition-all"
           >
             {submitting ? 'Menyiapkan Workspace...' : 'Buat & Buka Workspace'}
           </button>

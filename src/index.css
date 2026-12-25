@@ -3,19 +3,41 @@
 @theme {
   --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand scale derived from the existing #EF6820 accent */
+  --color-brand-50: #fff5ef;
+  --color-brand-100: #ffe8db;
+  --color-brand-200: #ffcdB2;
+  --color-brand-300: #ffa87a;
+  --color-brand-400: #f97e45;
+  --color-brand-500: #ef6820;
+  --color-brand-600: #d95814;
+  --color-brand-700: #b4480f;
+  --color-brand-800: #8f3a10;
+  --color-brand-900: #74300f;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.05);
+  --shadow-elevated: 0 12px 32px -12px rgb(15 23 42 / 0.18);
+  --shadow-brand: 0 8px 20px -8px rgb(239 104 32 / 0.55);
+
+  --animate-page-in: pageIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
   }
 
   body {
     font-family: var(--font-sans);
     font-weight: 400;
     letter-spacing: -0.005em;
-    background-color: #F8FAFC;
-    color: #0F172A;
+    color: #0f172a;
+    background-color: #f8fafc;
+    /* Faint brand glow so flat surfaces sit on a designed canvas */
+    background-image: radial-gradient(1100px 480px at 85% -10%, rgb(239 104 32 / 0.07), transparent 60%);
+    background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -24,8 +46,47 @@
     letter-spacing: -0.015em;
   }
 
+  ::selection {
+    background-color: rgb(239 104 32 / 0.22);
+  }
+
+  /* One consistent, visible keyboard focus state across the whole app */
+  :focus-visible {
+    outline: 2px solid #ef6820;
+    outline-offset: 2px;
+  }
+
+  /* Slim, unobtrusive scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(148 163 184 / 0.45);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(148 163 184 / 0.7);
+    background-clip: padding-box;
+  }
+
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Shared card surface: pages adopt this incrementally */
+  .shelf-card {
+    border-radius: 1rem;
+    border: 1px solid rgb(226 232 240 / 0.85);
+    background-color: #ffffff;
+    box-shadow: var(--shadow-card);
   }
 }
 
@@ -55,6 +116,28 @@
 
 .animate-modal-in {
   animation: modalSlideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media print {

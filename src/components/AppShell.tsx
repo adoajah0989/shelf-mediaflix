@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   BarChart3,
   Bell,
-  Boxes,
   CalendarDays,
   ChevronDown,
   ChevronLeft,
@@ -34,7 +33,7 @@ import {
   type WorkspaceMember,
   type WorkspaceSummary,
 } from '../shared/types';
-import type { NavSection } from './ui';
+import { BrandMark, type NavSection } from './ui';
 
 interface AppShellProps {
   user: UserProfile;
@@ -222,9 +221,9 @@ export function AppShell({
     const isCompact = !isMobileDrawer && collapsed;
 
     return (
-      <div className="flex h-full flex-col bg-white border-r border-slate-200/80">
+      <div className="flex h-full flex-col bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900 border-r border-white/10 text-slate-200">
         {/* Brand + Workspace Switcher */}
-        <div className={`border-b border-slate-200/70 ${isCompact ? 'px-2.5 py-3.5' : 'px-4 py-3.5'}`}>
+        <div className={`border-b border-white/10 ${isCompact ? 'px-2.5 py-3.5' : 'px-4 py-3.5'}`}>
           <div className={`flex items-center ${isCompact ? 'justify-center' : 'justify-between'}`}>
             <button
               type="button"
@@ -235,19 +234,14 @@ export function AppShell({
               className="flex items-center gap-2.5 text-left"
               title="Shelf Home"
             >
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EF6820] text-white shadow-xs">
-                <Boxes className="h-4 w-4" />
-              </div>
-              {!isCompact && (
-                <span className="text-[15px] font-semibold tracking-tight text-slate-900">Shelf</span>
-              )}
+              <BrandMark tone="onDark" showLabel={!isCompact} />
             </button>
 
             {isMobileDrawer ? (
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
                 aria-label="Tutup menu"
               >
                 <X className="h-5 w-5" />
@@ -257,7 +251,7 @@ export function AppShell({
                 <button
                   type="button"
                   onClick={toggleCollapsed}
-                  className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors"
+                  className="rounded-md p-1 text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
                   title="Ciutkan sidebar"
                   aria-label="Ciutkan sidebar"
                 >
@@ -271,7 +265,7 @@ export function AppShell({
             <button
               type="button"
               onClick={toggleCollapsed}
-              className="mt-2.5 flex w-full items-center justify-center rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors"
+              className="mt-2.5 flex w-full items-center justify-center rounded-md p-1.5 text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
               title="Lebarkan sidebar"
               aria-label="Lebarkan sidebar"
             >
@@ -284,14 +278,14 @@ export function AppShell({
               <button
                 type="button"
                 onClick={() => setWsDropdownOpen((v) => !v)}
-                className="flex w-full items-center justify-between rounded-lg border border-slate-200/90 bg-slate-50/60 px-2.5 py-2 text-left text-[13px] font-medium text-slate-900 hover:bg-white hover:border-slate-300 transition-colors"
+                className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/5 px-2.5 py-2 text-left text-[13px] font-medium text-white hover:bg-white/10 hover:border-white/20 transition-colors"
               >
                 <span className="truncate">{activeWs?.name}</span>
                 <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
               </button>
 
               {wsDropdownOpen && (
-                <div className="absolute left-0 right-0 z-30 mt-1.5 rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg">
+                <div className="absolute left-0 right-0 z-30 mt-1.5 rounded-xl border border-slate-200 bg-white py-1.5 shadow-2xl ring-1 ring-slate-900/10">
                   {workspaces.map((ws) => (
                     <button
                       key={ws.id}
@@ -333,7 +327,7 @@ export function AppShell({
           {navGroups.map((group) => (
             <div key={group.title}>
               {!isCompact && (
-                <div className="px-2.5 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                <div className="px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
                   {group.title}
                 </div>
               )}
@@ -350,16 +344,16 @@ export function AppShell({
                         onNavigate(item.id);
                         if (isMobileDrawer) setMobileOpen(false);
                       }}
-                      className={`flex w-full items-center rounded-lg text-[13px] transition-colors whitespace-nowrap ${
-                        isCompact ? 'justify-center p-2.5' : 'gap-2.5 px-2.5 py-2'
+                      className={`flex w-full items-center rounded-xl text-[13px] transition-all whitespace-nowrap ${
+                        isCompact ? 'justify-center p-2.5' : 'gap-2.5 px-3 py-2'
                       } ${
                         active
-                          ? 'bg-orange-50/90 font-medium text-[#C24E12]'
-                          : 'font-normal text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
+                          ? 'bg-gradient-to-b from-brand-500 to-brand-600 font-semibold text-white shadow-brand'
+                          : 'font-normal text-slate-400 hover:bg-white/5 hover:text-white'
                       }`}
                     >
                       <Icon
-                        className={`h-4 w-4 shrink-0 ${active ? 'text-[#EF6820]' : 'text-slate-400'}`}
+                        className={`h-4 w-4 shrink-0 ${active ? 'text-white' : 'text-slate-500'}`}
                       />
                       {!isCompact && <span className="truncate">{item.label}</span>}
                     </button>
@@ -371,15 +365,25 @@ export function AppShell({
         </nav>
 
         {/* User & Role Footer */}
-        <div className={`border-t border-slate-200/70 ${isCompact ? 'p-2.5' : 'p-3.5'}`}>
+        <div className={`border-t border-white/10 ${isCompact ? 'p-2.5' : 'p-3.5'}`}>
           <div className={`flex items-center ${isCompact ? 'justify-center' : 'justify-between gap-2'}`}>
             {!isCompact && (
-              <div className="min-w-0">
-                <div className="truncate text-[13px] font-medium text-slate-900">
-                  {currentMember.displayName}
+              <div className="flex min-w-0 items-center gap-2.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-400 to-brand-600 text-xs font-semibold text-white ring-2 ring-white/15">
+                  {currentMember.displayName
+                    .split(' ')
+                    .map((part) => part[0])
+                    .slice(0, 2)
+                    .join('')
+                    .toUpperCase()}
                 </div>
-                <div className="truncate text-[11px] text-slate-500">
-                  {ROLE_LABELS[currentMember.role]} · {user.email}
+                <div className="min-w-0">
+                  <div className="truncate text-[13px] font-medium text-white">
+                    {currentMember.displayName}
+                  </div>
+                  <div className="truncate text-[11px] text-slate-400">
+                    {ROLE_LABELS[currentMember.role]} · {user.email}
+                  </div>
                 </div>
               </div>
             )}
@@ -388,7 +392,7 @@ export function AppShell({
               onClick={() => logOut()}
               title="Keluar akun"
               aria-label="Keluar akun"
-              className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors shrink-0"
+              className="rounded-lg p-2 text-slate-400 hover:bg-white/10 hover:text-white transition-colors shrink-0"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -401,7 +405,7 @@ export function AppShell({
   const currentTitle = breadcrumb[breadcrumb.length - 1] ?? 'Shelf';
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex">
+    <div className="min-h-screen flex">
       {/* Desktop Sidebar */}
       <aside
         className={`hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen transition-[width] duration-200 ${
@@ -426,7 +430,7 @@ export function AppShell({
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-slate-200/80 bg-white/95 backdrop-blur-md px-4 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl px-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-2.5">
             <button
               type="button"
@@ -444,11 +448,11 @@ export function AppShell({
             <div className="hidden sm:flex min-w-0 items-center gap-2 text-[13px]">
               {breadcrumb.map((part, idx) => (
                 <React.Fragment key={`${part}-${idx}`}>
-                  {idx > 0 && <span className="text-slate-300">/</span>}
+                  {idx > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-300" />}
                   <span
                     className={`truncate max-w-[200px] ${
                       idx === breadcrumb.length - 1
-                        ? 'font-medium text-slate-900'
+                        ? 'font-semibold text-slate-900'
                         : 'text-slate-500'
                     }`}
                   >
@@ -464,7 +468,7 @@ export function AppShell({
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1.5 text-xs text-slate-500 hover:bg-white hover:border-slate-300 hover:text-slate-800 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-1.5 text-xs text-slate-500 shadow-card hover:bg-white hover:border-slate-300 hover:text-slate-800 transition-all"
               title="Cari cepat (Ctrl+K)"
             >
               <Search className="h-3.5 w-3.5" />
@@ -477,9 +481,9 @@ export function AppShell({
             <button
               type="button"
               onClick={() => onNavigate('scanner')}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-card hover:border-brand-200 hover:text-brand-700 transition-all whitespace-nowrap"
             >
-              <QrCode className="h-3.5 w-3.5 text-[#EF6820]" />
+              <QrCode className="h-3.5 w-3.5 text-brand-600" />
               <span>Pindai QR</span>
             </button>
             {topAction}
@@ -487,21 +491,23 @@ export function AppShell({
         </header>
 
         <main className="flex-1 px-4 py-5 pb-24 sm:px-6 sm:py-7 lg:px-8 lg:pb-10 max-w-[1320px] w-full mx-auto">
-          {children}
+          <div key={activeSection} className="animate-page-in">
+            {children}
+          </div>
         </main>
       </div>
 
       {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Navigasi cepat mobile"
-        className="fixed bottom-0 inset-x-0 z-30 lg:hidden border-t border-slate-200/90 bg-white/95 backdrop-blur-md pb-safe"
+        className="fixed bottom-0 inset-x-0 z-30 lg:hidden border-t border-slate-200/80 bg-white/90 backdrop-blur-xl shadow-[0_-4px_24px_rgb(15_23_42/0.06)] pb-safe"
       >
         <div className="grid grid-cols-5 items-center h-15 px-1">
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg transition-colors ${
-              isNavActive('home') ? 'text-[#EF6820]' : 'text-slate-500 hover:text-slate-900'
+            className={`mx-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition-all ${
+              isNavActive('home') ? 'bg-brand-50 font-semibold text-brand-700' : 'text-slate-500 hover:text-slate-900'
             }`}
           >
             <Home className="h-5 w-5" />
@@ -511,8 +517,8 @@ export function AppShell({
           <button
             type="button"
             onClick={() => onNavigate('assets')}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg transition-colors ${
-              isNavActive('assets') ? 'text-[#EF6820]' : 'text-slate-500 hover:text-slate-900'
+            className={`mx-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition-all ${
+              isNavActive('assets') ? 'bg-brand-50 font-semibold text-brand-700' : 'text-slate-500 hover:text-slate-900'
             }`}
           >
             <Package className="h-5 w-5" />
@@ -526,17 +532,17 @@ export function AppShell({
             aria-label="Pindai QR"
           >
             <div
-              className={`flex h-11 w-11 items-center justify-center rounded-full shadow-md transition-transform active:scale-95 ${
+              className={`flex h-11 w-11 items-center justify-center rounded-full shadow-lg shadow-brand/40 ring-4 ring-white transition-all active:scale-95 ${
                 isNavActive('scanner')
                   ? 'bg-slate-900 text-white'
-                  : 'bg-[#EF6820] text-white'
+                  : 'bg-gradient-to-b from-brand-500 to-brand-600 text-white'
               }`}
             >
               <QrCode className="h-5 w-5" />
             </div>
             <span
               className={`mt-0.5 text-[10px] font-medium ${
-                isNavActive('scanner') ? 'text-slate-900' : 'text-[#EF6820]'
+                isNavActive('scanner') ? 'text-slate-900' : 'text-brand-600'
               }`}
             >
               Pindai
@@ -546,8 +552,8 @@ export function AppShell({
           <button
             type="button"
             onClick={() => onNavigate('bookings')}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg transition-colors ${
-              isNavActive('bookings') ? 'text-[#EF6820]' : 'text-slate-500 hover:text-slate-900'
+            className={`mx-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition-all ${
+              isNavActive('bookings') ? 'bg-brand-50 font-semibold text-brand-700' : 'text-slate-500 hover:text-slate-900'
             }`}
           >
             <CalendarDays className="h-5 w-5" />
@@ -557,8 +563,8 @@ export function AppShell({
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg transition-colors ${
-              mobileOpen ? 'text-[#EF6820]' : 'text-slate-500 hover:text-slate-900'
+            className={`mx-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition-all ${
+              mobileOpen ? 'bg-brand-50 font-semibold text-brand-700' : 'text-slate-500 hover:text-slate-900'
             }`}
           >
             <Menu className="h-5 w-5" />
@@ -570,13 +576,13 @@ export function AppShell({
       {/* Command Palette / Quick Search Modal */}
       {searchOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/45 backdrop-blur-[2px] p-4 pt-16 sm:pt-24"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/50 backdrop-blur-sm p-4 pt-16 sm:pt-24"
           onClick={() => setSearchOpen(false)}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="animate-modal-in w-full max-w-lg overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl"
+            className="animate-modal-in w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-900/10"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2.5 border-b border-slate-200 px-4 py-3">
