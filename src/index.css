@@ -20,7 +20,10 @@
   --shadow-elevated: 0 12px 32px -12px rgb(15 23 42 / 0.18);
   --shadow-brand: 0 8px 20px -8px rgb(239 104 32 / 0.55);
 
-  --animate-page-in: pageIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  /* Opacity-only: never animate transform on a wrapper that holds page content,
+     because a transform turns the wrapper into a containing block for any
+     position: fixed descendant (dialogs, sheets, overlays). */
+  --animate-page-in: pageIn 0.24s ease-out;
 }
 
 @layer base {
@@ -121,11 +124,9 @@
 @keyframes pageIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
