@@ -50,6 +50,7 @@ export function BookingsView({
     const d = new Date();
     return new Date(d.getFullYear(), d.getMonth(), 1);
   });
+  const [selectedCalDate, setSelectedCalDate] = useState<Date>(() => new Date());
 
   // Create Booking Form
   const [title, setTitle] = useState('');
@@ -364,56 +365,101 @@ export function BookingsView({
           </div>
         )}
 
-        <div className="overflow-x-auto border-y border-slate-200">
-          <div className="border-b border-slate-200 py-3 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-medium text-slate-900">
+        <div className="rounded-xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden">
+          <div className="border-b border-slate-100 px-4 py-3 sm:px-5 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold text-slate-900">
               Daftar Peralatan ({activeBooking.items.length} baris)
             </h2>
             {activeBooking.notes && (
               <span className="text-xs text-slate-500">Catatan: {activeBooking.notes}</span>
             )}
           </div>
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
-                <th className="py-3 pr-4">Item</th>
-                <th className="px-4 py-3">Tipe</th>
-                <th className="px-4 py-3">Dipesan</th>
-                <th className="px-4 py-3">Check Out</th>
-                <th className="px-4 py-3">Sudah Kembali</th>
-                <th className="py-3 pl-4">Sisa Belum Kembali</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {activeBooking.items.map((bi) => {
-                const label =
-                  bi.itemType === 'kit'
-                    ? kits.find((k) => k.id === bi.kitId)?.name ?? 'Kit'
-                    : assets.find((a) => a.id === bi.assetId)?.name ?? 'Aset';
-                const remaining = Math.max(0, bi.quantityCheckedOut - bi.quantityCheckedIn);
-                return (
-                  <tr key={bi.id}>
-                    <td className="py-3 pr-4 font-medium text-slate-900">{label}</td>
-                    <td className="px-4 py-3 text-xs text-slate-500">
+
+          {/* Mobile cards */}
+          <div className="md:hidden divide-y divide-slate-100">
+            {activeBooking.items.map((bi) => {
+              const label =
+                bi.itemType === 'kit'
+                  ? kits.find((k) => k.id === bi.kitId)?.name ?? 'Kit'
+                  : assets.find((a) => a.id === bi.assetId)?.name ?? 'Aset';
+              const remaining = Math.max(0, bi.quantityCheckedOut - bi.quantityCheckedIn);
+              return (
+                <div key={bi.id} className="p-4 space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="font-medium text-sm text-slate-900">{label}</div>
+                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
                       {bi.itemType === 'kit' ? 'Paket Kit' : 'Aset'}
-                    </td>
-                    <td className="px-4 py-3 font-mono tabular-nums">{bi.quantityRequested}</td>
-                    <td className="px-4 py-3 font-mono tabular-nums">{bi.quantityCheckedOut}</td>
-                    <td className="px-4 py-3 font-mono tabular-nums text-emerald-700">
-                      {bi.quantityCheckedIn}
-                    </td>
-                    <td className="py-3 pl-4 font-mono tabular-nums">
-                      {remaining > 0 ? (
-                        <span className="font-medium text-amber-700">{remaining}</span>
-                      ) : (
-                        <span className="text-slate-400">0</span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-4 gap-2 pt-1 text-center text-xs tabular-nums">
+                    <div className="rounded-lg bg-slate-50 py-1.5 px-1">
+                      <div className="text-[10px] text-slate-400">Dipesan</div>
+                      <div className="font-mono font-medium text-slate-900">{bi.quantityRequested}</div>
+                    </div>
+                    <div className="rounded-lg bg-slate-50 py-1.5 px-1">
+                      <div className="text-[10px] text-slate-400">Keluar</div>
+                      <div className="font-mono font-medium text-slate-900">{bi.quantityCheckedOut}</div>
+                    </div>
+                    <div className="rounded-lg bg-emerald-50/60 py-1.5 px-1">
+                      <div className="text-[10px] text-emerald-700">Kembali</div>
+                      <div className="font-mono font-medium text-emerald-700">{bi.quantityCheckedIn}</div>
+                    </div>
+                    <div className="rounded-lg bg-amber-50/60 py-1.5 px-1">
+                      <div className="text-[10px] text-amber-700">Sisa</div>
+                      <div className={`font-mono font-medium ${remaining > 0 ? 'text-amber-700' : 'text-slate-400'}`}>
+                        {remaining}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Desktop table */}
+          <div className="hidden md:block overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
+                  <th className="px-5 py-3">Item</th>
+                  <th className="px-4 py-3">Tipe</th>
+                  <th className="px-4 py-3">Dipesan</th>
+                  <th className="px-4 py-3">Check Out</th>
+                  <th className="px-4 py-3">Sudah Kembali</th>
+                  <th className="px-5 py-3">Sisa Belum Kembali</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {activeBooking.items.map((bi) => {
+                  const label =
+                    bi.itemType === 'kit'
+                      ? kits.find((k) => k.id === bi.kitId)?.name ?? 'Kit'
+                      : assets.find((a) => a.id === bi.assetId)?.name ?? 'Aset';
+                  const remaining = Math.max(0, bi.quantityCheckedOut - bi.quantityCheckedIn);
+                  return (
+                    <tr key={bi.id} className="hover:bg-slate-50/60">
+                      <td className="px-5 py-3 font-medium text-slate-900">{label}</td>
+                      <td className="px-4 py-3 text-xs text-slate-500">
+                        {bi.itemType === 'kit' ? 'Paket Kit' : 'Aset'}
+                      </td>
+                      <td className="px-4 py-3 font-mono tabular-nums">{bi.quantityRequested}</td>
+                      <td className="px-4 py-3 font-mono tabular-nums">{bi.quantityCheckedOut}</td>
+                      <td className="px-4 py-3 font-mono tabular-nums text-emerald-700">
+                        {bi.quantityCheckedIn}
+                      </td>
+                      <td className="px-5 py-3 font-mono tabular-nums">
+                        {remaining > 0 ? (
+                          <span className="font-medium text-amber-700">{remaining}</span>
+                        ) : (
+                          <span className="text-slate-400">0</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
 
         {/* Partial Check-in Modal (F5) */}
@@ -519,21 +565,21 @@ export function BookingsView({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-900">Bookings</h1>
-          <p className="mt-0.5 text-sm text-slate-500">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">Bookings</h1>
+          <p className="mt-0.5 text-xs sm:text-sm text-slate-500">
             Peminjaman peralatan terjadwal dengan deteksi bentrok jadwal dan check-in bertahap.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="flex items-center rounded-lg border border-slate-200 bg-white p-1">
+        <div className="flex items-center justify-between sm:justify-end gap-2">
+          <div className="flex items-center rounded-lg border border-slate-200 bg-white p-0.5 shadow-2xs">
             <button
               type="button"
               onClick={() => setViewMode('list')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium ${
-                viewMode === 'list' ? 'bg-slate-900 text-white' : 'text-slate-600'
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                viewMode === 'list' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -542,8 +588,8 @@ export function BookingsView({
             <button
               type="button"
               onClick={() => setViewMode('calendar')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium ${
-                viewMode === 'calendar' ? 'bg-slate-900 text-white' : 'text-slate-600'
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                viewMode === 'calendar' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <CalendarIcon className="h-3.5 w-3.5" />
@@ -557,7 +603,7 @@ export function BookingsView({
               setErrorMsg('');
               setCreateOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#D95814]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-3.5 py-2 text-xs font-medium text-white shadow-xs hover:bg-[#D95814] active:scale-[0.99] transition-all"
           >
             <Plus className="h-4 w-4" />
             <span>Buat Booking</span>
@@ -565,9 +611,9 @@ export function BookingsView({
         </div>
       </div>
 
-      {/* Status Filter Tabs */}
+      {/* Status Filter Tabs (horizontally scrollable on mobile) */}
       {viewMode === 'list' && (
-        <div className="flex flex-wrap items-center gap-1 border-b border-slate-200">
+        <div className="flex items-center gap-1 border-b border-slate-200 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
           {(
             [
               { id: 'all', label: 'Semua' },
@@ -584,7 +630,7 @@ export function BookingsView({
               key={tab.id}
               type="button"
               onClick={() => setStatusFilter(tab.id)}
-              className={`border-b-2 px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`border-b-2 px-3 py-2.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                 statusFilter === tab.id
                   ? 'border-[#EF6820] text-[#EF6820]'
                   : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -597,88 +643,172 @@ export function BookingsView({
       )}
 
       {viewMode === 'calendar' ? (
-        <div>
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-medium text-slate-900">
-              {calMonth.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })}
-            </h2>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() =>
-                  setCalMonth(new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1))
+        <div className="space-y-4">
+          <div className="rounded-xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden">
+            <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 sm:px-5">
+              <h2 className="text-sm sm:text-base font-semibold text-slate-900">
+                {calMonth.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })}
+              </h2>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCalMonth(new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1))
+                  }
+                  className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50"
+                  aria-label="Bulan sebelumnya"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCalMonth(new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1))
+                  }
+                  className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50"
+                  aria-label="Bulan berikutnya"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-7 text-xs">
+              {['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].map((day) => (
+                <div
+                  key={day}
+                  className="border-r last:border-r-0 border-b border-slate-200 bg-slate-50/70 px-1 py-2 font-medium text-slate-500 text-center text-[11px]"
+                >
+                  {day}
+                </div>
+              ))}
+              {calendarDays.map((cell, idx) => {
+                if (!cell.date) {
+                  return (
+                    <div
+                      key={`empty-${idx}`}
+                      className="min-h-12 md:min-h-24 border-r border-b border-slate-100 bg-slate-50/30 p-1.5"
+                    />
+                  );
                 }
-                className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setCalMonth(new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1))
-                }
-                className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
+                const dayStart = new Date(cell.date);
+                dayStart.setHours(0, 0, 0, 0);
+                const dayEnd = new Date(cell.date);
+                dayEnd.setHours(23, 59, 59, 999);
+                const dayBookings = bookings.filter(
+                  (b) =>
+                    !['cancelled', 'archived'].includes(b.status) &&
+                    new Date(b.startDate) <= dayEnd &&
+                    new Date(b.endDate) >= dayStart,
+                );
+                const isSelected =
+                  cell.date.toDateString() === selectedCalDate.toDateString();
+
+                return (
+                  <div
+                    key={cell.date.toISOString()}
+                    onClick={() => setSelectedCalDate(cell.date!)}
+                    className={`min-h-12 md:min-h-24 border-r border-b border-slate-100 p-1 md:p-1.5 cursor-pointer md:cursor-default transition-colors ${
+                      isSelected ? 'bg-orange-50/70 md:bg-transparent' : 'hover:bg-slate-50/60'
+                    }`}
+                  >
+                    <div
+                      className={`text-center md:text-right font-mono text-[11px] tabular-nums ${
+                        isSelected
+                          ? 'mx-auto md:mx-0 flex h-5 w-5 md:h-auto md:w-auto items-center justify-center rounded-full bg-[#EF6820] text-white md:bg-transparent md:text-slate-900 font-semibold'
+                          : 'text-slate-500'
+                      }`}
+                    >
+                      {cell.date.getDate()}
+                    </div>
+
+                    {/* Mobile dot indicators */}
+                    {dayBookings.length > 0 && (
+                      <div className="mt-1 flex justify-center gap-0.5 md:hidden">
+                        {dayBookings.slice(0, 3).map((b) => (
+                          <span
+                            key={b.id}
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              b.status === 'overdue'
+                                ? 'bg-red-500'
+                                : b.status === 'ongoing'
+                                  ? 'bg-[#EF6820]'
+                                  : 'bg-sky-500'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Desktop event pills */}
+                    <div className="hidden md:block mt-1 space-y-1">
+                      {dayBookings.slice(0, 3).map((b) => (
+                        <button
+                          key={b.id}
+                          type="button"
+                          onClick={() => onSelectBooking(b.id)}
+                          className={`block w-full truncate rounded px-1.5 py-0.5 text-left text-[11px] font-medium ${
+                            b.status === 'overdue'
+                              ? 'bg-red-100 text-red-800'
+                              : b.status === 'ongoing'
+                                ? 'bg-orange-100 text-[#C24E12]'
+                                : 'bg-sky-100 text-sky-800'
+                          }`}
+                        >
+                          {b.title}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
-          <div className="grid grid-cols-7 border-t border-l border-slate-200 text-xs">
-            {['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].map((day) => (
-              <div
-                key={day}
-                className="border-r border-b border-slate-200 bg-slate-50/70 px-2 py-2 font-medium text-slate-500 text-center"
-              >
-                {day}
-              </div>
-            ))}
-            {calendarDays.map((cell, idx) => {
-              if (!cell.date) {
-                return (
-                  <div
-                    key={`empty-${idx}`}
-                    className="min-h-24 border-r border-b border-slate-200 bg-slate-50/30 p-1.5"
-                  />
-                );
-              }
-              const dayStart = new Date(cell.date);
-              dayStart.setHours(0, 0, 0, 0);
-              const dayEnd = new Date(cell.date);
-              dayEnd.setHours(23, 59, 59, 999);
-              const dayBookings = bookings.filter(
+          {/* Mobile Selected Day Agenda */}
+          <div className="md:hidden rounded-xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden">
+            <div className="border-b border-slate-100 px-4 py-3 text-xs font-semibold text-slate-900">
+              Agenda {formatDateId(selectedCalDate)}
+            </div>
+            {(() => {
+              const s = new Date(selectedCalDate);
+              s.setHours(0, 0, 0, 0);
+              const e = new Date(selectedCalDate);
+              e.setHours(23, 59, 59, 999);
+              const list = bookings.filter(
                 (b) =>
                   !['cancelled', 'archived'].includes(b.status) &&
-                  new Date(b.startDate) <= dayEnd &&
-                  new Date(b.endDate) >= dayStart,
+                  new Date(b.startDate) <= e &&
+                  new Date(b.endDate) >= s,
               );
-
+              if (list.length === 0) {
+                return (
+                  <div className="py-6 text-center text-xs text-slate-500">
+                    Tidak ada jadwal booking pada tanggal ini.
+                  </div>
+                );
+              }
               return (
-                <div key={cell.date.toISOString()} className="min-h-24 border-r border-b border-slate-200 p-1.5">
-                  <div className="text-right font-mono text-[11px] text-slate-500 tabular-nums">
-                    {cell.date.getDate()}
-                  </div>
-                  <div className="mt-1 space-y-1">
-                    {dayBookings.slice(0, 3).map((b) => (
-                      <button
-                        key={b.id}
-                        type="button"
-                        onClick={() => onSelectBooking(b.id)}
-                        className={`block w-full truncate rounded px-1.5 py-0.5 text-left text-[11px] font-medium ${
-                          b.status === 'overdue'
-                            ? 'bg-red-100 text-red-800'
-                            : b.status === 'ongoing'
-                              ? 'bg-orange-100 text-[#C24E12]'
-                              : 'bg-sky-100 text-sky-800'
-                        }`}
-                      >
-                        {b.title}
-                      </button>
-                    ))}
-                  </div>
+                <div className="divide-y divide-slate-100">
+                  {list.map((b) => (
+                    <button
+                      key={b.id}
+                      type="button"
+                      onClick={() => onSelectBooking(b.id)}
+                      className="flex w-full items-center justify-between gap-3 p-3.5 text-left hover:bg-slate-50"
+                    >
+                      <div className="min-w-0">
+                        <div className="truncate text-sm font-medium text-slate-900">{b.title}</div>
+                        <div className="text-xs text-slate-500 tabular-nums">
+                          {formatDateId(b.startDate)} – {formatDateId(b.endDate)}
+                        </div>
+                      </div>
+                      <StatusBadge status={b.status} />
+                    </button>
+                  ))}
                 </div>
               );
-            })}
+            })()}
           </div>
         </div>
       ) : filteredBookings.length === 0 ? (
@@ -689,41 +819,72 @@ export function BookingsView({
           onAction={() => setCreateOpen(true)}
         />
       ) : (
-        <div className="overflow-x-auto border-b border-slate-200">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
-                <th className="py-3 pr-4">Nama Peminjaman</th>
-                <th className="px-4 py-3">Penanggung Jawab</th>
-                <th className="px-4 py-3">Waktu Mulai – Selesai</th>
-                <th className="px-4 py-3">Item</th>
-                <th className="py-3 pl-4">Status</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {filteredBookings.map((b) => {
-                const holder = members.find((m) => m.id === b.responsibleMemberId);
-                return (
-                  <tr
-                    key={b.id}
-                    onClick={() => onSelectBooking(b.id)}
-                    className="cursor-pointer hover:bg-slate-50/80 transition-colors"
-                  >
-                    <td className="py-3 pr-4 font-medium text-slate-900">{b.title}</td>
-                    <td className="px-4 py-3 text-slate-600">{holder?.displayName ?? '-'}</td>
-                    <td className="px-4 py-3 text-xs text-slate-600 tabular-nums">
-                      {formatDateId(b.startDate)} – {formatDateId(b.endDate)}
-                    </td>
-                    <td className="px-4 py-3 text-xs text-slate-600 tabular-nums">{b.items.length} item</td>
-                    <td className="py-3 pl-4">
-                      <StatusBadge status={b.status} />
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <>
+          {/* Mobile Booking Cards */}
+          <div className="md:hidden space-y-2.5">
+            {filteredBookings.map((b) => {
+              const holder = members.find((m) => m.id === b.responsibleMemberId);
+              return (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => onSelectBooking(b.id)}
+                  className="w-full rounded-xl border border-slate-200/80 bg-white p-4 text-left shadow-2xs active:bg-slate-50 transition-colors"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="font-semibold text-sm text-slate-900">{b.title}</div>
+                    <StatusBadge status={b.status} />
+                  </div>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2 text-xs text-slate-500 tabular-nums">
+                    <span>{holder?.displayName ?? '-'}</span>
+                    <span>·</span>
+                    <span>{b.items.length} item</span>
+                  </div>
+                  <div className="mt-1 text-xs text-slate-500 tabular-nums">
+                    {formatDateId(b.startDate)} – {formatDateId(b.endDate)}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Desktop Booking Table */}
+          <div className="hidden md:block overflow-x-auto rounded-xl border border-slate-200/80 bg-white shadow-2xs">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
+                  <th className="px-5 py-3">Nama Peminjaman</th>
+                  <th className="px-4 py-3">Penanggung Jawab</th>
+                  <th className="px-4 py-3">Waktu Mulai – Selesai</th>
+                  <th className="px-4 py-3">Item</th>
+                  <th className="px-5 py-3">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {filteredBookings.map((b) => {
+                  const holder = members.find((m) => m.id === b.responsibleMemberId);
+                  return (
+                    <tr
+                      key={b.id}
+                      onClick={() => onSelectBooking(b.id)}
+                      className="cursor-pointer hover:bg-slate-50/80 transition-colors"
+                    >
+                      <td className="px-5 py-3.5 font-medium text-slate-900">{b.title}</td>
+                      <td className="px-4 py-3 text-slate-600">{holder?.displayName ?? '-'}</td>
+                      <td className="px-4 py-3 text-xs text-slate-600 tabular-nums">
+                        {formatDateId(b.startDate)} – {formatDateId(b.endDate)}
+                      </td>
+                      <td className="px-4 py-3 text-xs text-slate-600 tabular-nums">{b.items.length} item</td>
+                      <td className="px-5 py-3">
+                        <StatusBadge status={b.status} />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
 
       {/* Create Booking Modal */}

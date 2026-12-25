@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Boxes, Check, LogOut, QrCode, ShieldCheck, CalendarCheck2 } from 'lucide-react';
+import { ArrowRight, Boxes, CalendarCheck2, Check, LogOut, QrCode, ShieldCheck } from 'lucide-react';
 import { signInWithGoogle, logOut, authFetch } from '../lib/firebase';
 import type { UserProfile, WorkspaceSummary } from '../shared/types';
 
@@ -19,47 +19,47 @@ export function SignInScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col justify-center px-6 py-14">
-      <div className="mx-auto w-full max-w-5xl grid gap-12 lg:grid-cols-12 lg:items-center">
+    <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-center px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-5xl grid gap-8 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7 space-y-6">
-          <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#EF6820] text-white">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EF6820] text-white shadow-xs">
               <Boxes className="h-4 w-4" />
             </div>
-            <span className="text-base font-semibold tracking-tight text-slate-900">Shelf</span>
+            <span className="text-lg font-semibold tracking-tight text-slate-900">Shelf</span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 [text-wrap:balance]">
+          <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight [text-wrap:balance]">
             Pelacakan aset dan peminjaman peralatan dalam satu ruang kerja.
           </h1>
-          <p className="max-w-xl text-[15px] leading-relaxed text-slate-500">
+          <p className="max-w-xl text-sm sm:text-[15px] leading-relaxed text-slate-500">
             Kelola barang apa yang dimiliki tim, di mana lokasinya, siapa yang sedang memegang,
-            dan kapan peralatan dijadwalkan untuk dipakai.
+            dan kapan peralatan dijadwalkan untuk dipakai — optimal di ponsel maupun desktop.
           </p>
 
-          <div className="grid gap-6 sm:grid-cols-3 pt-4 border-t border-slate-200">
-            <div>
-              <div className="flex items-center gap-2 text-sm font-medium text-slate-900">
-                <QrCode className="h-4 w-4 text-[#EF6820]" />
+          <div className="grid gap-4 sm:grid-cols-3 pt-2">
+            <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+                <QrCode className="h-4 w-4 text-[#EF6820] shrink-0" />
                 <span>Label QR & Audit</span>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
                 Pindai label dari kamera untuk cek lokasi, custody, dan pemeriksaan fisik.
               </p>
             </div>
-            <div>
-              <div className="flex items-center gap-2 text-sm font-medium text-slate-900">
-                <CalendarCheck2 className="h-4 w-4 text-[#EF6820]" />
+            <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+                <CalendarCheck2 className="h-4 w-4 text-[#EF6820] shrink-0" />
                 <span>Booking Terjadwal</span>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
                 Cegah bentrok jadwal otomatis dan dukung check-in bertahap.
               </p>
             </div>
-            <div>
-              <div className="flex items-center gap-2 text-sm font-medium text-slate-900">
-                <ShieldCheck className="h-4 w-4 text-[#EF6820]" />
-                <span>Peran & Akses Ketat</span>
+            <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+                <ShieldCheck className="h-4 w-4 text-[#EF6820] shrink-0" />
+                <span>Peran & Akses</span>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
                 Kontrol akses server untuk Owner, Admin, Manager, Self service, dan Base.
@@ -68,15 +68,15 @@ export function SignInScreen() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 lg:border-l lg:border-slate-200 lg:pl-10">
-          <div className="py-2">
+        <div className="lg:col-span-5">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm">
             <h2 className="text-lg font-semibold text-slate-900">Masuk ke Workspace</h2>
             <p className="mt-1 text-sm text-slate-500">
               Gunakan akun Google Anda untuk mengakses atau membuat workspace tim.
             </p>
 
             {error && (
-              <div className="mt-4 border-y border-red-200 bg-red-50/70 px-3.5 py-2.5 text-xs text-red-700">
+              <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
                 {error}
               </div>
             )}
@@ -85,7 +85,7 @@ export function SignInScreen() {
               type="button"
               disabled={loading}
               onClick={handleLogin}
-              className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#EF6820] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#D95814] disabled:opacity-60 transition-colors"
+              className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#EF6820] px-4 py-3 text-sm font-medium text-white shadow-xs hover:bg-[#D95814] active:scale-[0.99] disabled:opacity-60 transition-all"
             >
               <span>{loading ? 'Menghubungkan...' : 'Masuk dengan Google'}</span>
               <ArrowRight className="h-4 w-4" />
@@ -138,11 +138,11 @@ export function WorkspaceOnboarding({
   };
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center px-6 py-12">
-      <div className="w-full max-w-lg">
-        <div className="flex items-center justify-between pb-5 border-b border-slate-200">
-          <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#EF6820] text-white">
+    <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center px-4 py-10 sm:px-6">
+      <div className="w-full max-w-lg rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm">
+        <div className="flex items-center justify-between pb-5 border-b border-slate-200/80">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EF6820] text-white">
               <Boxes className="h-4 w-4" />
             </div>
             <span className="text-base font-semibold text-slate-900">Shelf</span>
@@ -150,7 +150,7 @@ export function WorkspaceOnboarding({
           <button
             type="button"
             onClick={() => logOut()}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors"
           >
             <LogOut className="h-3.5 w-3.5" />
             <span>Keluar</span>
@@ -172,7 +172,7 @@ export function WorkspaceOnboarding({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Contoh: Studio Media Jakarta"
-              className="mt-1.5 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-[#EF6820] focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#EF6820] focus:outline-none"
             />
           </div>
 
@@ -182,11 +182,11 @@ export function WorkspaceOnboarding({
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-[#EF6820] focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#EF6820] focus:outline-none"
             />
           </div>
 
-          <label className="flex items-start gap-3 border-y border-slate-200 py-3.5 cursor-pointer">
+          <label className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 cursor-pointer hover:bg-slate-50 transition-colors">
             <input
               type="checkbox"
               checked={withSampleData}
@@ -206,7 +206,7 @@ export function WorkspaceOnboarding({
           </label>
 
           {error && (
-            <div className="border-y border-red-200 bg-red-50/70 px-3.5 py-2 text-xs text-red-700">
+            <div className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2 text-xs text-red-700">
               {error}
             </div>
           )}
@@ -214,7 +214,7 @@ export function WorkspaceOnboarding({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-[#EF6820] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#D95814] disabled:opacity-60 transition-colors"
+            className="w-full rounded-xl bg-[#EF6820] px-4 py-3 text-sm font-medium text-white shadow-xs hover:bg-[#D95814] active:scale-[0.99] disabled:opacity-60 transition-all"
           >
             {submitting ? 'Menyiapkan Workspace...' : 'Buat & Buka Workspace'}
           </button>

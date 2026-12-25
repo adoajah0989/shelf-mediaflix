@@ -3,6 +3,7 @@ import {
   AlertCircle,
   CheckCircle2,
   Clock,
+  Inbox,
   PauseCircle,
   ShieldAlert,
   UserCheck,
@@ -37,117 +38,117 @@ const STATUS_META: Record<
 > = {
   available: {
     label: 'Available',
-    classes: 'text-emerald-700',
+    classes: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20',
     icon: CheckCircle2,
   },
   in_custody: {
     label: 'In custody',
-    classes: 'text-amber-700',
+    classes: 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20',
     icon: UserCheck,
   },
   maintenance: {
     label: 'Perawatan',
-    classes: 'text-slate-600',
+    classes: 'bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-500/20',
     icon: Wrench,
   },
   retired: {
     label: 'Dihentikan',
-    classes: 'text-slate-400',
+    classes: 'bg-slate-100 text-slate-500 ring-1 ring-inset ring-slate-400/20',
     icon: PauseCircle,
   },
   draft: {
     label: 'Draft',
-    classes: 'text-slate-500',
+    classes: 'bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-400/20',
     icon: Clock,
   },
   reserved: {
     label: 'Reserved',
-    classes: 'text-sky-700',
+    classes: 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-600/20',
     icon: CheckCircle2,
   },
   ongoing: {
     label: 'Ongoing',
-    classes: 'text-[#C24E12]',
+    classes: 'bg-orange-50 text-[#C24E12] ring-1 ring-inset ring-[#EF6820]/25',
     icon: Clock,
   },
   overdue: {
     label: 'Overdue',
-    classes: 'text-red-700',
+    classes: 'bg-red-50 text-red-700 ring-1 ring-inset ring-red-600/20',
     icon: AlertCircle,
   },
   complete: {
     label: 'Complete',
-    classes: 'text-emerald-700',
+    classes: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20',
     icon: CheckCircle2,
   },
   completed: {
     label: 'Completed',
-    classes: 'text-emerald-700',
+    classes: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20',
     icon: CheckCircle2,
   },
   archived: {
     label: 'Archived',
-    classes: 'text-slate-500',
+    classes: 'bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-400/20',
     icon: PauseCircle,
   },
   cancelled: {
     label: 'Cancelled',
-    classes: 'text-slate-400',
+    classes: 'bg-slate-100 text-slate-500 ring-1 ring-inset ring-slate-400/20',
     icon: XCircle,
   },
   pending: {
     label: 'Pending',
-    classes: 'text-amber-700',
+    classes: 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20',
     icon: Clock,
   },
   active: {
     label: 'Active',
-    classes: 'text-[#C24E12]',
+    classes: 'bg-orange-50 text-[#C24E12] ring-1 ring-inset ring-[#EF6820]/25',
     icon: Clock,
   },
   found: {
     label: 'Found',
-    classes: 'text-emerald-700',
+    classes: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20',
     icon: CheckCircle2,
   },
   missing: {
     label: 'Missing',
-    classes: 'text-red-700',
+    classes: 'bg-red-50 text-red-700 ring-1 ring-inset ring-red-600/20',
     icon: XCircle,
   },
   unexpected: {
     label: 'Unexpected',
-    classes: 'text-violet-700',
+    classes: 'bg-violet-50 text-violet-700 ring-1 ring-inset ring-violet-600/20',
     icon: ShieldAlert,
   },
   open: {
     label: 'Open',
-    classes: 'text-amber-700',
+    classes: 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20',
     icon: AlertCircle,
   },
   in_progress: {
     label: 'Diproses',
-    classes: 'text-sky-700',
+    classes: 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-600/20',
     icon: Clock,
   },
   resolved: {
     label: 'Selesai',
-    classes: 'text-emerald-700',
+    classes: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20',
     icon: CheckCircle2,
   },
   dismissed: {
     label: 'Diabaikan',
-    classes: 'text-slate-500',
+    classes: 'bg-slate-100 text-slate-500 ring-1 ring-inset ring-slate-400/20',
     icon: XCircle,
   },
   approved: {
     label: 'Disetujui',
-    classes: 'text-emerald-700',
+    classes: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20',
     icon: CheckCircle2,
   },
   rejected: {
     label: 'Ditolak',
-    classes: 'text-red-700',
+    classes: 'bg-red-50 text-red-700 ring-1 ring-inset ring-red-600/20',
     icon: XCircle,
   },
 };
@@ -155,15 +156,15 @@ const STATUS_META: Record<
 export function StatusBadge({ status, label }: { status: string; label?: string }) {
   const meta = STATUS_META[status] ?? {
     label: status,
-    classes: 'text-slate-600',
+    classes: 'bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-400/20',
     icon: Clock,
   };
   const Icon = meta.icon;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-xs font-medium whitespace-nowrap ${meta.classes}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${meta.classes}`}
     >
-      <Icon className="h-3.5 w-3.5 shrink-0" />
+      <Icon className="h-3 w-3 shrink-0" />
       <span>{label ?? meta.label}</span>
     </span>
   );
@@ -197,28 +198,35 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
+      onClick={onClose}
     >
       <div
-        className={`w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-xl`}
+        className={`animate-modal-in w-full ${maxWidth} max-h-[92dvh] flex flex-col rounded-t-2xl sm:rounded-xl border border-slate-200/90 bg-white shadow-2xl`}
+        onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200/80 px-6 py-4">
-          <div>
-            <h2 className="text-base font-medium text-slate-900">{title}</h2>
-            {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
+        {/* Mobile drag handle indicator */}
+        <div className="flex justify-center pt-2.5 pb-1 sm:hidden">
+          <div className="h-1 w-10 rounded-full bg-slate-300" />
+        </div>
+
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200/80 px-5 py-3.5 sm:px-6 sm:py-4 shrink-0">
+          <div className="min-w-0">
+            <h2 className="text-base font-semibold text-slate-900">{title}</h2>
+            {subtitle && <p className="mt-0.5 text-xs text-slate-500 leading-relaxed">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup dialog"
-            className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors shrink-0"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="p-6">{children}</div>
+        <div className="overflow-y-auto p-5 sm:p-6 pb-safe">{children}</div>
       </div>
     </div>
   );
@@ -236,14 +244,17 @@ export function EmptyState({
   onAction?: () => void;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center border-y border-slate-200/80 py-14 px-6 text-center">
-      <h3 className="text-sm font-medium text-slate-900">{title}</h3>
+    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white py-12 px-6 text-center">
+      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-400 mb-3">
+        <Inbox className="h-5 w-5" />
+      </div>
+      <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
       <p className="mt-1 max-w-md text-xs text-slate-500 leading-relaxed">{description}</p>
       {actionLabel && onAction && (
         <button
           type="button"
           onClick={onAction}
-          className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#EF6820] px-4 py-2 text-xs font-medium text-white hover:bg-[#D95814] transition-colors"
+          className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#EF6820] px-4 py-2 text-xs font-medium text-white shadow-xs hover:bg-[#D95814] active:scale-[0.99] transition-all"
         >
           {actionLabel}
         </button>

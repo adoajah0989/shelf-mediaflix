@@ -308,10 +308,11 @@ export default function App() {
         setSection('assets');
         setOpenAssetCreate(true);
       }}
-      className="inline-flex items-center gap-1.5 rounded-md bg-[#EF6820] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#D95814] whitespace-nowrap"
+      className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF6820] px-2.5 sm:px-3 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-[#D95814] active:scale-[0.99] transition-all whitespace-nowrap"
     >
       <Plus className="h-3.5 w-3.5" />
-      <span>Tambah Aset</span>
+      <span className="hidden sm:inline">Tambah Aset</span>
+      <span className="sm:hidden">Aset</span>
     </button>
   ) : undefined;
 
@@ -323,7 +324,13 @@ export default function App() {
       currentMember={bootstrap.currentMember}
       activeSection={section}
       breadcrumb={getBreadcrumb()}
+      assets={bootstrap.assets}
+      kits={bootstrap.kits}
+      bookings={bootstrap.bookings}
       onNavigate={navigate}
+      onSelectAsset={openAssetDetail}
+      onSelectKit={openKitDetail}
+      onSelectBooking={openBookingDetail}
       onSelectWorkspace={(wid) => {
         setActiveWorkspaceId(wid);
         navigate('home');
