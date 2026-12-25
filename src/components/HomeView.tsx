@@ -10,7 +10,8 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { canPerform, type WorkspaceBootstrap } from '../shared/types';
-import { formatDateId, formatDateTimeId, StatusBadge, type NavSection } from './ui';
+import { ActivityFeed } from './ActivityFeed';
+import { formatDateId, StatusBadge, type NavSection } from './ui';
 
 export function HomeView({
   data,
@@ -290,20 +291,8 @@ export function HomeView({
                 Belum ada catatan aktivitas.
               </div>
             ) : (
-              <div className="divide-y divide-slate-100 max-h-[520px] overflow-y-auto px-4 sm:px-5">
-                {activityLogs.slice(0, 15).map((log) => (
-                  <div key={log.id} className="py-3.5 flex items-start gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 ring-1 ring-brand-100">
-                      <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[13px] leading-snug text-slate-800">{log.summary}</p>
-                      <div className="mt-1 text-[11px] text-slate-400 tabular-nums">
-                        {log.actorName} · {formatDateTimeId(log.createdAt)}
-                      </div>
-                    </div>
-                  </div>
-                ))}
+              <div className="max-h-[560px] overflow-y-auto overscroll-contain px-4 py-3.5 sm:px-5">
+                <ActivityFeed logs={activityLogs} compact />
               </div>
             )}
           </section>

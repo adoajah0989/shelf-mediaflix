@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowRightLeft,
   Boxes,
+  Camera,
   Edit3,
   Package,
   QrCode,
@@ -17,6 +18,8 @@ import {
   type StockMovementType,
   type WorkspaceBootstrap,
 } from '../shared/types';
+import { ActivityFeed } from './ActivityFeed';
+import { AssetPhotoPicker } from './AssetPhotoPicker';
 import { PrintableQrLabel, QrCodeGraphic } from './QrCodeView';
 import { formatCurrency, formatDateId, formatDateTimeId, Modal, StatusBadge } from './ui';
 
@@ -55,6 +58,7 @@ export function AssetDetailView({
   const [custodyOpen, setCustodyOpen] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
+  const [photoOpen, setPhotoOpen] = useState(false);
   const [stockOpen, setStockOpen] = useState(false);
   const [issueOpen, setIssueOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -67,7 +71,9 @@ export function AssetDetailView({
   const [editName, setEditName] = useState(asset?.name ?? '');
   const [editStatus, setEditStatus] = useState<string>(asset?.status ?? 'available');
   const [editLocationId, setEditLocationId] = useState<string>(String(asset?.locationId ?? ''));
+  const [editPhotoUrl, setEditPhotoUrl] = useState(asset?.photoUrl ?? '');
   const [editDesc, setEditDesc] = useState(asset?.description ?? '');
+  const [photoDraft, setPhotoDraft] = useState(asset?.photoUrl ?? '');
 
   // Stock form
   const [movementType, setMovementType] = useState<StockMovementType>('restock');
@@ -167,6 +173,7 @@ export function AssetDetailView({
           name: editName,
           status: editStatus,
           locationId: editLocationId ? Number(editLocationId) : null,
+          photoUrl: editPhotoUrl,
           description: editDesc,
         }),
       });
@@ -174,6 +181,26 @@ export function AssetDetailView({
       if (!res.ok) setErrorMsg(json.error || 'Gagal memperbarui aset.');
       else {
         setEditOpen(false);
+        await onRefresh();
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleUpdatePhoto = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setErrorMsg('');
+    try {
+      const res = await authFetch(`/api/workspaces/${workspace.id}/assets/${asset.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ photoUrl: photoDraft }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) setErrorMsg(json.error || 'Gagal memperbarui foto aset.');
+      else {
+        setPhotoOpen(false);
         await onRefresh();
       }
     } finally {
@@ -349,6 +376,7 @@ export function AssetDetailView({
                 setEditName(asset.name);
                 setEditStatus(asset.status);
                 setEditLocationId(String(asset.locationId ?? ''));
+                setEditPhotoUrl(asset.photoUrl ?? '');
                 setEditDesc(asset.description ?? '');
                 setEditOpen(true);
               }}
@@ -414,19 +442,35 @@ export function AssetDetailView({
             <div className="rounded-xl border border-slate-200/80 bg-white p-4 sm:p-6 shadow-2xs">
               <div className="grid gap-6 sm:grid-cols-12">
                 <div className="sm:col-span-5">
-                  {asset.photoUrl ? (
-                    <img
-                      src={asset.photoUrl}
-                      alt={asset.name}
-                      referrerPolicy="no-referrer"
-                      className="w-full aspect-[4/3] rounded-xl border border-slate-200 object-cover bg-slate-100"
-                    />
-                  ) : (
-                    <div className="flex w-full aspect-[4/3] flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-400">
-                      <Package className="h-8 w-8" />
-                      <span className="mt-2 text-xs">Tidak ada foto</span>
-                    </div>
-                  )}
+                  <div className="relative overflow-hidden rounded-xl">
+                    {asset.photoUrl ? (
+                      <img
+                        src={asset.photoUrl}
+                        alt={asset.name}
+                        referrerPolicy="no-referrer"
+                        className="w-full aspect-[4/3] rounded-xl border border-slate-200 object-cover bg-slate-100"
+                      />
+                    ) : (
+                      <div className="flex w-full aspect-[4/3] flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-400">
+                        <Package className="h-8 w-8" />
+                        <span className="mt-2 text-xs">Tidak ada foto</span>
+                      </div>
+                    )}
+                    {canEdit && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPhotoDraft(asset.photoUrl ?? '');
+                          setErrorMsg('');
+                          setPhotoOpen(true);
+                        }}
+                        className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-lg bg-slate-950/75 px-2.5 py-1.5 text-[11px] font-medium text-white backdrop-blur-sm transition-colors hover:bg-slate-950/90"
+                      >
+                        <Camera className="h-3.5 w-3.5" />
+                        <span>{asset.photoUrl ? 'Ganti Foto' : 'Tambah Foto'}</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <div className="sm:col-span-7 space-y-4">
                   <div>
@@ -543,21 +587,11 @@ export function AssetDetailView({
       )}
 
       {tab === 'activity' && (
-        <div className="rounded-xl border border-slate-200/80 bg-white shadow-2xs divide-y divide-slate-100">
-          {assetActivities.length === 0 ? (
-            <div className="py-10 text-center text-xs text-slate-500">
-              Belum ada aktivitas tercatat untuk aset ini.
-            </div>
-          ) : (
-            assetActivities.map((log) => (
-              <div key={log.id} className="p-4">
-                <div className="text-sm text-slate-900">{log.summary}</div>
-                <div className="mt-1 text-xs text-slate-400 tabular-nums">
-                  {log.actorName} · {formatDateTimeId(log.createdAt)}
-                </div>
-              </div>
-            ))
-          )}
+        <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs sm:p-5">
+          <ActivityFeed
+            logs={assetActivities}
+            emptyMessage="Belum ada aktivitas tercatat untuk aset ini."
+          />
         </div>
       )}
 
@@ -796,6 +830,10 @@ export function AssetDetailView({
             </div>
           </div>
           <div>
+            <label className="block text-xs font-medium text-slate-700 mb-1.5">Foto Aset</label>
+            <AssetPhotoPicker value={editPhotoUrl} onChange={setEditPhotoUrl} />
+          </div>
+          <div>
             <label className="block text-xs font-medium text-slate-700">Deskripsi</label>
             <textarea
               rows={3}
@@ -818,6 +856,39 @@ export function AssetDetailView({
               className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white"
             >
               Simpan Perubahan
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Update Photo Modal */}
+      <Modal
+        open={photoOpen}
+        onClose={() => setPhotoOpen(false)}
+        title={asset.photoUrl ? 'Ganti Foto Aset' : 'Tambah Foto Aset'}
+        subtitle={`Perbarui foto untuk "${asset.name}".`}
+      >
+        <form onSubmit={handleUpdatePhoto} className="space-y-4">
+          {errorMsg && (
+            <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+              {errorMsg}
+            </div>
+          )}
+          <AssetPhotoPicker value={photoDraft} onChange={setPhotoDraft} />
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => setPhotoOpen(false)}
+              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              disabled={busy}
+              className="rounded-lg bg-[#EF6820] px-4 py-2 text-sm font-medium text-white hover:bg-[#D95814] disabled:opacity-60"
+            >
+              {busy ? 'Menyimpan...' : 'Simpan Foto'}
             </button>
           </div>
         </form>

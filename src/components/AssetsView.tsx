@@ -1,14 +1,17 @@
 import React, { useMemo, useState } from 'react';
 import {
+  Check,
   Download,
   LayoutGrid,
   List,
+  Loader2,
   Package,
   Plus,
   RotateCcw,
   Search,
   Trash2,
   Upload,
+  X,
 } from 'lucide-react';
 import { authFetch } from '../lib/firebase';
 import {
@@ -16,14 +19,8 @@ import {
   type Asset,
   type WorkspaceBootstrap,
 } from '../shared/types';
+import { AssetPhotoPicker } from './AssetPhotoPicker';
 import { EmptyState, Modal, StatusBadge } from './ui';
-
-const PRESET_PHOTOS = [
-  { label: 'Kamera Sinema', url: '/src/assets/images/asset_cinema_camera_1798134476062.jpg' },
-  { label: 'Laptop Pro', url: '/src/assets/images/asset_laptop_pro_1798134475422.jpg' },
-  { label: 'Audio Recorder', url: '/src/assets/images/asset_audio_kit_1798134476838.jpg' },
-  { label: 'Lampu Studio LED', url: '/src/assets/images/asset_studio_light_1798134474228.jpg' },
-];
 
 export function AssetsView({
   data,
@@ -86,6 +83,12 @@ export function AssetsView({
   const [selectedTagIds, setSelectedTagIds] = useState<number[]>([]);
   const [customValues, setCustomValues] = useState<Record<string, string | number | boolean>>({});
 
+  // Inline tag editor (rendered as an expanded table row — no dialog/floating card)
+  const [tagEditorAssetId, setTagEditorAssetId] = useState<number | null>(null);
+  const [newTagName, setNewTagName] = useState('');
+  const [tagBusyAssetId, setTagBusyAssetId] = useState<number | null>(null);
+  const [tagError, setTagError] = useState('');
+
   React.useEffect(() => {
     if (openCreateSignal) {
       setCreateOpen(true);
@@ -96,6 +99,7 @@ export function AssetsView({
   const canCreate = canPerform(currentMember.role, 'create_asset', workspace.allowManagerAssetEdit);
   const canEdit = canPerform(currentMember.role, 'edit_asset', workspace.allowManagerAssetEdit);
   const canDelete = canPerform(currentMember.role, 'delete_asset', workspace.allowManagerAssetEdit);
+  const canManageCatalog = canPerform(currentMember.role, 'manage_catalog', workspace.allowManagerAssetEdit);
 
   const filteredAssets = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -237,6 +241,99 @@ export function AssetsView({
       setErrorMsg(err instanceof Error ? err.message : 'Gagal membaca CSV.');
     } finally {
       setBusy(false);
+    }
+  };
+
+  const closeTagEditor = () => {
+    setTagEditorAssetId(null);
+    setNewTagName('');
+    setTagError('');
+  };
+
+  const openTagEditor = (assetId: number) => {
+    if (tagEditorAssetId === assetId) {
+      closeTagEditor();
+      return;
+    }
+    setTagEditorAssetId(assetId);
+    setNewTagName('');
+    setTagError('');
+  };
+
+  const persistAssetTags = async (asset: Asset, tagIds: number[]): Promise<boolean> => {
+    setTagBusyAssetId(asset.id);
+    setTagError('');
+    setErrorMsg('');
+    try {
+      const res = await authFetch(`/api/workspaces/${workspace.id}/assets/${asset.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ tagIds }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json?.error || 'Gagal memperbarui tag aset.');
+      await onRefresh();
+      return true;
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Gagal memperbarui tag aset.';
+      setTagError(message);
+      setErrorMsg(message);
+      return false;
+    } finally {
+      setTagBusyAssetId(null);
+    }
+  };
+
+  const toggleAssetTag = async (asset: Asset, tagId: number) => {
+    if (!canEdit || tagBusyAssetId === asset.id) return;
+    const nextTagIds = asset.tagIds.includes(tagId)
+      ? asset.tagIds.filter((id) => id !== tagId)
+      : [...asset.tagIds, tagId];
+    await persistAssetTags(asset, nextTagIds);
+  };
+
+  const createTagAndAssign = async (asset: Asset) => {
+    const name = newTagName.trim();
+    if (!name || !canManageCatalog || tagBusyAssetId === asset.id) return;
+
+    setTagBusyAssetId(asset.id);
+    setTagError('');
+    setErrorMsg('');
+    try {
+      const existing = tags.find((t) => t.name.toLowerCase() === name.toLowerCase());
+      let tagId = existing?.id;
+
+      if (existing && asset.tagIds.includes(existing.id)) {
+        setTagError(`Tag "${existing.name}" sudah terpasang pada aset ini.`);
+        return;
+      }
+
+      if (!tagId) {
+        const res = await authFetch(`/api/workspaces/${workspace.id}/tags`, {
+          method: 'POST',
+          body: JSON.stringify({ name }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json?.error || 'Gagal membuat tag baru.');
+        tagId = Number(json.id);
+      }
+
+      if (!tagId) throw new Error('Tag baru tidak valid.');
+
+      const patchRes = await authFetch(`/api/workspaces/${workspace.id}/assets/${asset.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ tagIds: [...asset.tagIds, tagId] }),
+      });
+      const patchJson = await patchRes.json().catch(() => ({}));
+      if (!patchRes.ok) throw new Error(patchJson?.error || 'Gagal memasang tag pada aset.');
+
+      setNewTagName('');
+      await onRefresh();
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Gagal menambah tag.';
+      setTagError(message);
+      setErrorMsg(message);
+    } finally {
+      setTagBusyAssetId(null);
     }
   };
 
@@ -634,6 +731,7 @@ export function AssetsView({
                     <th className="px-4 py-3">Aset</th>
                     <th className="px-4 py-3">Kode QR</th>
                     <th className="px-4 py-3">Kategori & Lokasi</th>
+                    <th className="px-4 py-3">Tag</th>
                     <th className="px-4 py-3">Status</th>
                     <th className="px-4 py-3">Pemegang / Stok</th>
                   </tr>
@@ -643,68 +741,225 @@ export function AssetsView({
                     const cat = categories.find((c) => c.id === asset.categoryId);
                     const loc = locations.find((l) => l.id === asset.locationId);
                     const holder = members.find((m) => m.id === asset.custodyMemberId);
+                    const assetTags = tags.filter((t) => asset.tagIds.includes(t.id));
+                    const tagEditorOpen = tagEditorAssetId === asset.id;
+                    const tagBusy = tagBusyAssetId === asset.id;
                     return (
-                      <tr key={asset.id} className="hover:bg-slate-50/80 transition-colors">
-                        <td className="px-4 py-3">
-                          <input
-                            type="checkbox"
-                            checked={selectedIds.includes(asset.id)}
-                            onChange={() => toggleSelect(asset.id)}
-                            aria-label={`Pilih ${asset.name}`}
-                            className="h-4 w-4 rounded border-slate-300 text-[#EF6820]"
-                          />
-                        </td>
-                        <td className="px-4 py-3">
-                          <button
-                            type="button"
-                            onClick={() => onSelectAsset(asset.id)}
-                            className="flex items-center gap-3 text-left group"
-                          >
-                            {asset.photoUrl ? (
-                              <img
-                                src={asset.photoUrl}
-                                alt={asset.name}
-                                referrerPolicy="no-referrer"
-                                className="h-10 w-12 shrink-0 rounded-lg border border-slate-200 object-cover bg-slate-100"
-                              />
-                            ) : (
-                              <div className="flex h-10 w-12 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-400">
-                                <Package className="h-4 w-4" />
+                      <React.Fragment key={asset.id}>
+                        <tr
+                          className={`transition-colors ${
+                            tagEditorOpen ? 'bg-brand-50/40 hover:bg-brand-50/50' : 'hover:bg-slate-50/80'
+                          }`}
+                        >
+                          <td className="px-4 py-3">
+                            <input
+                              type="checkbox"
+                              checked={selectedIds.includes(asset.id)}
+                              onChange={() => toggleSelect(asset.id)}
+                              aria-label={`Pilih ${asset.name}`}
+                              className="h-4 w-4 rounded border-slate-300 text-[#EF6820]"
+                            />
+                          </td>
+                          <td className="px-4 py-3">
+                            <button
+                              type="button"
+                              onClick={() => onSelectAsset(asset.id)}
+                              className="flex items-center gap-3 text-left group"
+                            >
+                              {asset.photoUrl ? (
+                                <img
+                                  src={asset.photoUrl}
+                                  alt={asset.name}
+                                  referrerPolicy="no-referrer"
+                                  className="h-10 w-12 shrink-0 rounded-lg border border-slate-200 object-cover bg-slate-100"
+                                />
+                              ) : (
+                                <div className="flex h-10 w-12 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-400">
+                                  <Package className="h-4 w-4" />
+                                </div>
+                              )}
+                              <div className="min-w-0">
+                                <div className="font-medium text-slate-900 group-hover:text-[#EF6820] transition-colors">
+                                  {asset.name}
+                                </div>
+                                {asset.serialNumber && (
+                                  <div className="text-xs font-mono text-slate-400">SN: {asset.serialNumber}</div>
+                                )}
                               </div>
-                            )}
-                            <div className="min-w-0">
-                              <div className="font-medium text-slate-900 group-hover:text-[#EF6820] transition-colors">
-                                {asset.name}
-                              </div>
-                              {asset.serialNumber && (
-                                <div className="text-xs font-mono text-slate-400">SN: {asset.serialNumber}</div>
+                            </button>
+                          </td>
+                          <td className="px-4 py-3 font-mono text-xs font-medium text-slate-700 whitespace-nowrap">
+                            {asset.assetTag}
+                          </td>
+                          <td className="px-4 py-3 text-xs text-slate-600">
+                            <span>{cat?.name ?? 'Tanpa kategori'}</span>
+                            <span className="mx-1.5 text-slate-300">·</span>
+                            <span>{loc?.name ?? 'Tanpa lokasi'}</span>
+                          </td>
+                          <td className="px-4 py-3">
+                            <div className="flex max-w-[230px] flex-wrap items-center gap-1">
+                              {assetTags.slice(0, 2).map((t) => (
+                                <span
+                                  key={t.id}
+                                  className="inline-flex max-w-[110px] items-center gap-1 rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-700"
+                                >
+                                  <span className="truncate">{t.name}</span>
+                                  {canEdit && !tagBusy && (
+                                    <button
+                                      type="button"
+                                      onClick={() => toggleAssetTag(asset, t.id)}
+                                      aria-label={`Lepas tag ${t.name} dari ${asset.name}`}
+                                      className="text-slate-400 transition-colors hover:text-red-600"
+                                    >
+                                      <X className="h-2.5 w-2.5" />
+                                    </button>
+                                  )}
+                                </span>
+                              ))}
+                              {assetTags.length > 2 && (
+                                <span
+                                  className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-500 tabular-nums"
+                                  title={assetTags
+                                    .slice(2)
+                                    .map((t) => t.name)
+                                    .join(', ')}
+                                >
+                                  +{assetTags.length - 2}
+                                </span>
+                              )}
+                              {assetTags.length === 0 && (
+                                <span className="text-xs text-slate-400">—</span>
+                              )}
+                              {canEdit && (
+                                <button
+                                  type="button"
+                                  onClick={() => openTagEditor(asset.id)}
+                                  aria-expanded={tagEditorOpen}
+                                  aria-label={`Kelola tag untuk ${asset.name}`}
+                                  className={`inline-flex items-center gap-1 rounded-md border border-dashed px-1.5 py-0.5 text-[11px] font-medium transition-colors ${
+                                    tagEditorOpen
+                                      ? 'border-brand-400 bg-brand-50 text-brand-700'
+                                      : 'border-slate-300 text-slate-500 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700'
+                                  }`}
+                                >
+                                  {tagBusy ? (
+                                    <Loader2 className="h-3 w-3 animate-spin" />
+                                  ) : (
+                                    <Plus className="h-3 w-3" />
+                                  )}
+                                  <span>Tag</span>
+                                </button>
                               )}
                             </div>
-                          </button>
-                        </td>
-                        <td className="px-4 py-3 font-mono text-xs font-medium text-slate-700 whitespace-nowrap">
-                          {asset.assetTag}
-                        </td>
-                        <td className="px-4 py-3 text-xs text-slate-600">
-                          <span>{cat?.name ?? 'Tanpa kategori'}</span>
-                          <span className="mx-1.5 text-slate-300">·</span>
-                          <span>{loc?.name ?? 'Tanpa lokasi'}</span>
-                        </td>
-                        <td className="px-4 py-3">
-                          <StatusBadge status={asset.status} />
-                        </td>
-                        <td className="px-4 py-3 text-xs text-slate-700 tabular-nums">
-                          {asset.trackingType === 'quantity' ? (
-                            <span>
-                              {asset.quantityAvailable} / {asset.quantityTotal} unit tersedia
-                            </span>
-                          ) : holder ? (
-                            <span className="font-medium text-slate-900">{holder.displayName}</span>
-                          ) : (
-                            <span className="text-slate-400">Di penyimpanan</span>
-                          )}
-                        </td>
-                      </tr>
+                          </td>
+                          <td className="px-4 py-3">
+                            <StatusBadge status={asset.status} />
+                          </td>
+                          <td className="px-4 py-3 text-xs text-slate-700 tabular-nums">
+                            {asset.trackingType === 'quantity' ? (
+                              <span>
+                                {asset.quantityAvailable} / {asset.quantityTotal} unit tersedia
+                              </span>
+                            ) : holder ? (
+                              <span className="font-medium text-slate-900">{holder.displayName}</span>
+                            ) : (
+                              <span className="text-slate-400">Di penyimpanan</span>
+                            )}
+                          </td>
+                        </tr>
+
+                        {tagEditorOpen && (
+                          <tr className="bg-brand-50/30">
+                            <td colSpan={7} className="px-4 pb-4 pt-1">
+                              <div className="rounded-xl border border-brand-100 bg-white p-3.5 shadow-card">
+                                <div className="flex items-center justify-between gap-2">
+                                  <div className="text-xs font-semibold text-slate-700">
+                                    Tag untuk{' '}
+                                    <span className="text-brand-700">{asset.name}</span>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={closeTagEditor}
+                                    aria-label="Tutup editor tag"
+                                    className="rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+                                  >
+                                    <X className="h-3.5 w-3.5" />
+                                  </button>
+                                </div>
+
+                                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                                  {tags.length === 0 && (
+                                    <span className="text-xs text-slate-500">
+                                      Belum ada tag di workspace ini.
+                                    </span>
+                                  )}
+                                  {tags.map((t) => {
+                                    const active = asset.tagIds.includes(t.id);
+                                    return (
+                                      <button
+                                        key={t.id}
+                                        type="button"
+                                        disabled={tagBusy}
+                                        aria-pressed={active}
+                                        onClick={() => toggleAssetTag(asset, t.id)}
+                                        className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-60 ${
+                                          active
+                                            ? 'border-brand-300 bg-brand-50 text-brand-700'
+                                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+                                        }`}
+                                      >
+                                        {active && <Check className="h-3 w-3" />}
+                                        <span>{t.name}</span>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+
+                                {canManageCatalog ? (
+                                  <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+                                    <input
+                                      type="text"
+                                      value={newTagName}
+                                      onChange={(e) => setNewTagName(e.target.value)}
+                                      onKeyDown={(e) => {
+                                        if (e.key === 'Enter') {
+                                          e.preventDefault();
+                                          void createTagAndAssign(asset);
+                                        }
+                                      }}
+                                      placeholder="Ketik nama tag baru lalu Enter..."
+                                      className="min-w-[200px] flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs transition-shadow focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10"
+                                    />
+                                    <button
+                                      type="button"
+                                      disabled={!newTagName.trim() || tagBusy}
+                                      onClick={() => void createTagAndAssign(asset)}
+                                      className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-slate-800 disabled:opacity-40"
+                                    >
+                                      {tagBusy ? (
+                                        <Loader2 className="h-3 w-3 animate-spin" />
+                                      ) : (
+                                        <Plus className="h-3 w-3" />
+                                      )}
+                                      <span>Buat & pasang</span>
+                                    </button>
+                                  </div>
+                                ) : (
+                                  <p className="mt-3 border-t border-slate-100 pt-2.5 text-[11px] text-slate-400">
+                                    Membuat tag baru membutuhkan izin Administrator. Anda tetap bisa
+                                    memasang atau melepas tag yang sudah ada.
+                                  </p>
+                                )}
+
+                                {tagError && <p className="mt-2 text-xs text-red-600">{tagError}</p>}
+                                <p className="mt-2 text-[11px] text-slate-400">
+                                  Klik tag untuk memasang / melepas langsung di tabel — tanpa membuka dialog.
+                                </p>
+                              </div>
+                            </td>
+                          </tr>
+                        )}
+                      </React.Fragment>
                     );
                   })}
                 </tbody>
@@ -841,20 +1096,11 @@ export function AssetsView({
               />
             </div>
 
-            <div>
+            <div className="sm:col-span-2">
               <label className="block text-xs font-medium text-slate-700">Foto Aset (Pilih / URL)</label>
-              <select
-                value={photoUrl}
-                onChange={(e) => setPhotoUrl(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-              >
-                <option value="">Tanpa foto</option>
-                {PRESET_PHOTOS.map((p) => (
-                  <option key={p.url} value={p.url}>
-                    {p.label}
-                  </option>
-                ))}
-              </select>
+              <div className="mt-1.5">
+                <AssetPhotoPicker value={photoUrl} onChange={setPhotoUrl} />
+              </div>
             </div>
 
             {tags.length > 0 && (
